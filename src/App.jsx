@@ -220,7 +220,7 @@ function ShareLinkBuilder() {
   const [images, setImages] = useState("");
   const [copied, setCopied] = useState(false);
   const pageUrl = `${window.location.origin}${window.location.pathname}`;
-  const deckOk = /^https:/.test(normalizeDeckUrl(deck));
+  const deckOk = /^https:/.test(normalizeDeckUrl(deck)) || Boolean(DECK_SHORTCUTS[deck.trim().toLowerCase()]);
   const link = deckOk ? buildShareLink(pageUrl, deck, images) : "";
   const copy = async () => {
     try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }

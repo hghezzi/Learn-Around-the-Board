@@ -45,6 +45,6 @@ __pycache__/
 # Release downloads (built by the release workflow)
 release/
 
-# Course material that must not be public
+# Private files kept out of the repo
 QUESTIONS.xlsx
 MICB_475_2026_Workshop/

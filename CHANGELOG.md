@@ -7,12 +7,13 @@ Learn Around the Board was called Science Around the Board until October 2026. M
 The first public release. The game is free for everyone teaching and learning.
 
 - Players sharing a computer get different survey questions, as far as the file allows. After the game, each player answers the same questions again in a new order. Scores and the results file are unchanged.
-- The question-writer skill is published with each release, with checksums and a build attestation. It can be used in Claude, ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. The Claude Code plugin installs from a fixed release tag.
+- The question-writer skill is published with each release, with checksums and a build attestation. It was built and tested with Claude; it follows the open Agent Skills format, so it should also work in ChatGPT, OpenAI Codex and the Gemini command line (untested), and there is a kit for Gemini Gems. The Claude Code plugin installs from a fixed release tag.
 - Online play ignores double taps and presses that arrive after the game has moved on.
-- Results go only to a Google Apps Script results sheet, students see where their results go, and the saved game is deleted once results are sent or downloaded. The results sheet script (version 3) records a game sent twice only once.
+- **Send results** goes only to a Google Apps Script results sheet, students see where their results go, and the saved game is deleted once results are sent or downloaded. The results sheet script (version 3) records a game sent twice only once.
 - Large question files keep Resume working, and the game warns when the browser can't save. A refresh during a survey keeps the answers given so far.
 - The file check lists missing columns among the problems when they cause them.
 - The Intro Statistics example has 20 survey questions.
+- The hosted demo figures are now named `lab_*.png` (they were `sab_*.png`), and the skill download moved from the website to the Releases page.
 
 ## Before 1.0 (2026)
 

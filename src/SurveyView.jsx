@@ -26,7 +26,12 @@ export default function SurveyView({ phase, playerCount, playerQuestionSets, con
   const [sliderValues, setSliderValues] = useState(() => resumed?.sliders || Array.from({ length: playerCount }, () => Object.fromEntries(C.map((c) => [c.key, 5]))));
   const [answers, setAnswers] = useState(() => resumed?.answers || playerQuestionSets.map((set) => set.map(() => null)));
   const [lock, setLock] = useState(() => resumed?.lock || Array(playerCount).fill(false));
-  useEffect(() => { onProgress?.({ phase, step, sliders: sliderValues, answers, lock }); }, [phase, step, sliderValues, answers, lock]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Saved a moment after the last change, so typing and sliders stay quick.
+  useEffect(() => {
+    if (!onProgress) return undefined;
+    const t = setTimeout(() => onProgress({ phase, step, sliders: sliderValues, answers, lock }), 300);
+    return () => clearTimeout(t);
+  }, [phase, step, sliderValues, answers, lock]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSliderChange = (key, val) => {
     if (lock[currentPlayer]) return;

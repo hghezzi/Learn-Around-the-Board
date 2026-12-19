@@ -291,7 +291,7 @@
 <td align="left"><code>0.5</code> or <code>5%</code></td>
 </tr>
 </tbody></table>
-<p>While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and dynamically constructs the board, the menus and the pre- and post-game surveys based entirely on the text you provide. For example files, see the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv" target="_blank" rel="noopener">16S demo file</a>, which includes questions with images, or the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a>, which uses every question format in a non-biology subject. The <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md" target="_blank" rel="noopener">complete format reference</a> covers every rule in detail.</p>
+<p>While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and builds the board, the menus and the surveys from it. For example files, see the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv" target="_blank" rel="noopener">16S demo file</a>, which includes questions with images, or the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a>, which uses every question format in a non-biology subject. The <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md" target="_blank" rel="noopener">complete format reference</a> covers every rule in detail.</p>
 <h4 id="board-hierarchy-and-organization">Board hierarchy and organization</h4>
 <p>These columns act as the blueprint for your game. They tell the engine where to place questions and how to organize the main menu.</p>
 <ul>
@@ -473,7 +473,7 @@
 <p><figure><img src="images/01-landing.png" alt="The start page" loading="lazy"><figcaption>The start page</figcaption></figure></p>
 <p><figure><img src="images/02-file-check.png" alt="File check after loading the demo file" loading="lazy"><figcaption>File check after loading the demo file</figcaption></figure></p>
 <h4 id="generating-questions-with-an-ai-assistant-optional">Generating questions with an AI assistant (optional)</h4>
-<p>Writing a full question file takes time. The <strong>LAB question-writer</strong> is a skill for an AI assistant that does the heavy lifting with you:</p>
+<p>Writing a full question file takes time. The <strong>LAB question-writer</strong> is a skill for an AI assistant that drafts the file with you:</p>
 <ol>
 <li>It asks about your course, level, learning objectives and session length, and reads any notes or slides you share.</li>
 <li>It proposes a board layout (4 themes × 2 subthemes, mapped to your objectives) for your approval.</li>
@@ -887,7 +887,7 @@
 <ul>
 <li><strong>Free for everyone teaching and learning.</strong> There are no paid features, accounts or ads.</li>
 <li><strong>Fairer surveys for players sharing a computer.</strong> Each player gets a different set of survey questions as far as the file allows, in their own order. After the game, each player answers the same questions again, reshuffled, so the before-and-after comparison still holds.</li>
-<li><strong>The question-writer works with more AI assistants.</strong> Besides Claude, it can be used in ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. Download it from the <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest" target="_blank" rel="noopener">Releases page</a>, where each file has a checksum. See <em>Generating questions with an AI assistant</em>.</li>
+<li><strong>The question-writer works with more AI assistants.</strong> Besides Claude, it should also work in ChatGPT, OpenAI Codex and the Gemini command line (I haven&#39;t tested those), and there is a kit for Gemini Gems. Download it from the <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest" target="_blank" rel="noopener">Releases page</a>, where each file has a checksum. See <em>Generating questions with an AI assistant</em>.</li>
 <li><strong>Safer results.</strong> The game sends results only to a Google Apps Script results sheet, tells students where their results go, and deletes the saved game once results are sent or downloaded. If you set up a results sheet before December, paste the <a href="https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs" target="_blank" rel="noopener">new collector script</a> and choose <strong>Deploy → Manage deployments → Edit → Version: New version</strong>; it records a game sent twice only once. Your old script keeps working.</li>
 <li><strong>Steadier online play.</strong> A double tap or a late press on a device no longer counts twice or out of turn.</li>
 <li><strong>Smaller fixes.</strong> A refresh during a survey keeps the answers already given; the file check names missing columns with the problems they cause; the bot&#39;s wins get no confetti.</li>
