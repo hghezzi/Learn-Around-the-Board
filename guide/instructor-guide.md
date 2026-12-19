@@ -601,6 +601,7 @@ Welcome to the board, and have a great session!
 - **The question-writer works with more AI assistants.** Besides Claude, it can be used in ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest), where each file has a checksum. See *Generating questions with an AI assistant*.
 - **Safer results.** The game sends results only to a Google Apps Script results sheet, tells students where their results go, and deletes the saved game once results are sent or downloaded. If you set up a results sheet before December, paste the [new collector script](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) and choose **Deploy → Manage deployments → Edit → Version: New version**; it records a game sent twice only once. Your old script keeps working.
 - **Steadier online play.** A double tap or a late press on a device no longer counts twice or out of turn.
+- **Smaller fixes.** A refresh during a survey keeps the answers already given; the file check names missing columns with the problems they cause; the bot's wins get no confetti.
 
 **Before 1.0 (2026)**
 

@@ -288,6 +288,11 @@ export function validateQuestionRows(rows, headers) {
     games.push(game);
   });
 
+  // When the file has problems, a missing column is often the cause: show it with them.
+  if (errors.length && missingOther.length) {
+    warnings.splice(warnings.findIndex((w) => w.startsWith("Missing column(s):")), 1);
+    errors.unshift(`Missing column(s): ${missingOther.join(", ")}. Column names are case-sensitive.`);
+  }
   return { errors, warnings, games, images: [...images], formatCounts, cues: quality.cues, delivery: describeDelivery(rows) };
 }
 
