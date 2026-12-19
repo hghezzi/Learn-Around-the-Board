@@ -10,7 +10,7 @@ on:
   workflow_dispatch: # manual re-deploy of the current main
 
 permissions:
-  contents: write # push the built site to gh-pages
+  contents: read
 
 concurrency:
   group: deploy
@@ -18,8 +18,10 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
-    runs-on: ubuntu-latest
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # push the built site to gh-pages
     steps:
       - uses: actions/checkout@v4
         with:

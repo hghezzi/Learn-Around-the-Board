@@ -1,22 +1,22 @@
 # Contributing to Learn Around the Board
 
-Thank you for helping! LAB is used in real classes, so changes need to be careful, tested and easy for other teaching teams to adopt. Please read [CLAUDE.md](CLAUDE.md) first: it maps the code and lists the project rules.
+Thank you for helping! LAB is used in real classes, so changes need tests and should be easy for other courses to adopt. [CLAUDE.md](CLAUDE.md) has notes on the code and the project's rules, for contributors and coding assistants alike.
 
 ## Ways to help
 
-- **Report a bug** or a confusing moment in class with the *Bug report* issue form. A screenshot and the question file (or a small one that shows the problem) help most.
-- **Share a question file** for a new subject. An example that others can learn from is very welcome. Run it through the checker first (below).
-- **Suggest a feature** with the *Feature idea* form. Please explain the teaching need behind it.
-- **Improve the Instructor Guide** (`guide/instructor-guide.md`).
+- Report a bug or a confusing moment in class with the *Bug report* issue form. A screenshot and the question file (or a small one that shows the problem) help most.
+- Share a question file for a new subject. An example that others can learn from is very welcome. Run it through the checker first (below).
+- Suggest a feature with the *Feature idea* form. Please explain the teaching need behind it.
+- Improve the Instructor Guide (`guide/instructor-guide.md`).
 
 ## Ground rules
 
-- **Keep it subject-neutral.** In-game words live in `src/labels.js` and must not assume a field (no lab or science vocabulary). Theming comes from the instructor's question file.
-- **Keep it zero-install and private.** No accounts, no server, no tracking without opt-in. Student data stays on the students' computer unless they choose to send it.
-- **Gameplay, scoring and the CSV format are stable.** Open an issue to discuss before changing them; teams compare results across terms.
-- **Use theme tokens for colours**, never hard-coded text or background colours, and check light and dark mode.
+- Keep it subject-neutral. In-game words live in `src/labels.js` and must not assume a field (no lab or science vocabulary). Theming comes from the instructor's question file.
+- Keep it zero-install and private. No accounts, no server, no tracking without opt-in. Student data stays on the students' computer unless they choose to send it.
+- Gameplay, scoring and the CSV format are stable. Open an issue to discuss before changing them; instructors compare results across terms.
+- Use theme tokens for colours, never hard-coded text or background colours, and check light and dark mode.
 - Keep the pure logic (parser, board builder, rules, validator, `lockFile.js`) free of React, and add tests in `tests/`.
-- When engine assumptions change, update `src/tsvValidator.js` **and** its Python mirror in `.claude/skills/lab-question-writer/scripts/validate_tsv.py`.
+- When engine assumptions change, update `src/tsvValidator.js` and its Python mirror in `.claude/skills/lab-question-writer/scripts/validate_tsv.py`.
 
 ## Development
 
@@ -36,8 +36,8 @@ Before opening a pull request for a change that users will see, also run:
 
 ## Pull requests
 
-Keep each pull request focused, describe the classroom effect, and fill in the checklist in the template. CI runs lint, tests, both question-file validators, the build and the smoke test.
+Keep each pull request focused, describe the classroom effect, and fill in the checklist in the template. CI runs lint, tests, both question-file validators, the build, the smoke test and the privacy check.
 
 ## License
 
-By contributing, you agree that your contribution is licensed under the same terms as the files it changes (see [LICENSE](LICENSE): PolyForm Noncommercial 1.0.0 for code, CC BY-NC-SA 4.0 for content). You also grant Hans Ghezzi a perpetual, worldwide, royalty-free right to use, change and relicense your contribution under other terms, including commercial ones, and you confirm that you have the right to grant this.
+By contributing, you agree that your contribution is licensed under the same terms as the files it changes (see [LICENSE](LICENSE): PolyForm Noncommercial 1.0.0 for code, CC BY-NC-SA 4.0 for content). You confirm that you have the right to contribute it.

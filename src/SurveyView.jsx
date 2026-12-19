@@ -1,6 +1,6 @@
 // src/SurveyView.jsx
 // Pre- and post-game survey: confidence sliders, then the player's survey questions.
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Box, Container, Card, Typography, Alert, Divider, Slider, Button } from "@mui/material";
 import QuestionInput from "./QuestionInput";
 import TeamToken from "./components/TeamToken";
@@ -14,16 +14,24 @@ import { surveyRows } from "./surveys";
 // `players` lists the players answering on this device (all of them by default;
 // in online play, each device surveys only its own). With `score` false (a guest
 // device, whose questions carry no answers), onComplete gets only the raw answers.
-export default function SurveyView({ phase, playerCount, playerQuestionSets, confidenceQuestions, onComplete, resolveImage, players: onlyPlayers, score = true, finishLabel }) {
+// `draft` and `onProgress` let the autosave bring back a half-finished survey after a refresh.
+export default function SurveyView({ phase, playerCount, playerQuestionSets, confidenceQuestions, onComplete, resolveImage, players: onlyPlayers, score = true, finishLabel, draft, onProgress }) {
   const C = confidenceQuestions || [];
   const isPre = phase === "pre";
   const players = onlyPlayers || Array.from({ length: playerCount }, (_, p) => p);
-  const [step, setStep] = useState(0);
+  const resumed = draft && draft.phase === phase ? draft : null;
+  const [step, setStep] = useState(() => resumed?.step || 0);
   const currentPlayer = players[step];
   const currentQuestions = playerQuestionSets[currentPlayer] || [];
-  const [sliderValues, setSliderValues] = useState(() => Array.from({ length: playerCount }, () => Object.fromEntries(C.map((c) => [c.key, 5]))));
-  const [answers, setAnswers] = useState(() => playerQuestionSets.map((set) => set.map(() => null)));
-  const [lock, setLock] = useState(() => Array(playerCount).fill(false));
+  const [sliderValues, setSliderValues] = useState(() => resumed?.sliders || Array.from({ length: playerCount }, () => Object.fromEntries(C.map((c) => [c.key, 5]))));
+  const [answers, setAnswers] = useState(() => resumed?.answers || playerQuestionSets.map((set) => set.map(() => null)));
+  const [lock, setLock] = useState(() => resumed?.lock || Array(playerCount).fill(false));
+  // Saved a moment after the last change, so typing and sliders stay quick.
+  useEffect(() => {
+    if (!onProgress) return undefined;
+    const t = setTimeout(() => onProgress({ phase, step, sliders: sliderValues, answers, lock }), 300);
+    return () => clearTimeout(t);
+  }, [phase, step, sliderValues, answers, lock]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSliderChange = (key, val) => {
     if (lock[currentPlayer]) return;
@@ -96,7 +104,7 @@ export default function SurveyView({ phase, playerCount, playerQuestionSets, con
 
         {locked && (
           <>
-            <Divider sx={{ my: 4 }} />
+            {C.length > 0 && <Divider sx={{ my: 4 }} />}
             <Typography variant="h5" component="h2" sx={{ color: "primary.main", mb: 2 }}>{C.length > 0 ? "Section 2 – Questions" : "Questions"}</Typography>
             {currentQuestions.length === 0 && <Typography color="textSecondary">No survey questions in this file.</Typography>}
             {currentQuestions.map((q, qi) => (

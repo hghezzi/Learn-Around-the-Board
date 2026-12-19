@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the demo's question images (public/questionImages/sab_*.png) from synthetic data.
+"""Draw the demo's question images (public/questionImages/lab_*.png) from synthetic data.
 
 Every figure is made here from made-up numbers, so the project can publish it
 under its content licence (CC BY-NC-SA 4.0; see LICENSE). Run: python3 scripts/make-demo-images.py
@@ -56,7 +56,7 @@ def amplicon_diagram():
     ax.text(33.5, 6.5, "Targeted region", ha="center", fontsize=14, color="#1e3a8a")
     ax.text(80, 33, "Constant regions (blue)\nVariable regions (pink)", ha="center", fontsize=13)
     ax.text(0, 1, "16S rRNA gene (about 1,500 bp)", fontsize=17, fontweight="bold")
-    save(fig, "sab_16s_amplicon.png")
+    save(fig, "lab_16s_amplicon.png")
 
 
 def quality_plot():
@@ -77,7 +77,7 @@ def quality_plot():
     ax.set_title("Forward reads: quality at each position")
     ax.legend(loc="lower left", frameon=False)
     ax.grid(axis="y", color="#e2e8f0")
-    save(fig, "sab_quality_plot.png")
+    save(fig, "lab_quality_plot.png")
 
 
 def rarefaction():
@@ -95,7 +95,7 @@ def rarefaction():
     ax.set_ylim(0, 95)
     ax.set_title("Alpha rarefaction (one line per sample)")
     ax.grid(color="#e2e8f0")
-    save(fig, "sab_rarefaction.png")
+    save(fig, "lab_rarefaction.png")
 
 
 def pcoa():
@@ -117,17 +117,17 @@ def pcoa():
         ax.grid(color="#e2e8f0")
         ax.set_axisbelow(True)
     fig.tight_layout()
-    save(fig, "sab_pcoa.png")
+    save(fig, "lab_pcoa.png")
 
 
 def fastq():
     """Eight numbered lines of FASTQ: two made-up reads (header, sequence, +, quality)."""
     lines = [
-        "@SAB_DEMO:1:FC01:1:1101:1520:2033 1:N:0:1",
+        "@LAB_DEMO:1:FC01:1:1101:1520:2033 1:N:0:1",
         "TACGGAGGGTGCAAGCGTTAATCGGAATTACTGGGCGTAAAGCGCACG",
         "+",
         "CCCCCGGGGGGGGGGGGGGGGGGGGGGGGGGGGGFGGGGGGGGGGGG<",
-        "@SAB_DEMO:1:FC01:1:1101:1874:2041 1:N:0:1",
+        "@LAB_DEMO:1:FC01:1:1101:1874:2041 1:N:0:1",
         "TACGTAGGGGGCAAGCGTTATCCGGATTTACTGGGTGTAAAGGGAGCG",
         "+",
         "CCCCCGGGGGGGGGGGGFGGGGGGGGGGGGGGGGGGGG8EGGGGGGG,",
@@ -139,7 +139,7 @@ def fastq():
         yy = 0.93 - i * 0.122
         ax.text(0.0, yy, str(i + 1), family="DejaVu Sans Mono", fontsize=12, transform=ax.transAxes, va="top")
         ax.text(0.07, yy, text, family="DejaVu Sans Mono", fontsize=12, transform=ax.transAxes, va="top")
-    save(fig, "sab_fastq.png")
+    save(fig, "lab_fastq.png")
 
 
 amplicon_diagram()

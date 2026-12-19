@@ -54,7 +54,7 @@
   <a class="back" href="../">← Back to the game</a>
   <article>
 <h1 id="instructor-guide-to-learn-around-the-board">Instructor Guide to ‘Learn Around the Board’</h1>
-<p><strong>By Hans Ghezzi</strong> · <em>Living edition, last updated October 2026</em></p>
+<p><strong>By Hans Ghezzi</strong> · <em>Living edition, last updated December 2026</em></p>
 <blockquote>
 <p>This guide lives in the project repository and is rebuilt every time the game changes, so it always matches the version at <a href="https://hghezzi.github.io/Learn-Around-the-Board/" target="_blank" rel="noopener">https://hghezzi.github.io/Learn-Around-the-Board/</a>. Read it on the <a href="https://hghezzi.github.io/Learn-Around-the-Board/guide/" target="_blank" rel="noopener">web</a> or as a <a href="https://hghezzi.github.io/Learn-Around-the-Board/LAB_Instructor_Guide.pdf" target="_blank" rel="noopener">PDF</a>. For your students, there is a short <a href="students.html">Student Guide</a> (<a href="https://hghezzi.github.io/Learn-Around-the-Board/guide/students.html" target="_blank" rel="noopener">web</a> · <a href="https://hghezzi.github.io/Learn-Around-the-Board/LAB_Student_Guide.pdf" target="_blank" rel="noopener">printable PDF</a>).</p>
 <p><strong>New here?</strong> Start with the <a href="#quick-start">Quick start</a>. <strong>Used it before?</strong> See <a href="#whats-new">What’s new</a>.</p>
@@ -62,10 +62,10 @@
 <nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><ol><li><a href="#quick-start">Quick start</a></li><li><a href="#introduction">Introduction</a></li><li><a href="#definitions">Definitions</a></li><li><a href="#why-use-learn-around-the-board">Why use ‘Learn Around the Board’?</a></li><li><a href="#important-links">Important links</a></li><li><a href="#how-to-use-learn-around-the-board">How to use ‘Learn Around the Board’</a></li><li><a href="#game-mechanics">Game mechanics</a></li><li><a href="#endgame-dynamics">Endgame dynamics</a></li><li><a href="#designing-a-session-based-on-learn-around-the-board">Designing a session based on ‘Learn Around the Board’</a></li><li><a href="#common-challenges">Common challenges</a></li><li><a href="#privacy-and-student-data">Privacy and student data</a></li><li><a href="#license-and-reuse">License and reuse</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#whats-new">What’s new</a></li></ol></nav><h2 id="quick-start">Quick start</h2>
 <p>You can try the game in five minutes and run your first class with your own questions the same week. It is free. You need a browser and, for your own questions, a spreadsheet; you don&#39;t need to install anything, create an account, use GitHub or set up a server.</p>
 <ol>
-<li><strong>Play the demo (5 minutes).</strong> Open <a href="https://hghezzi.github.io/Learn-Around-the-Board/" target="_blank" rel="noopener">https://hghezzi.github.io/Learn-Around-the-Board/</a> and click <strong>Play the demo</strong> (16S rRNA sequencing) or <strong>Try a different subject</strong> (Intro Statistics). Continue to the setup, choose <strong>Solo</strong>, a topic and <strong>Start game →</strong>, then answer the survey and roll a few times. Click <strong>End game</strong> to see the end of a session.</li>
+<li><strong>Play the demo (5 minutes).</strong> Open <a href="https://hghezzi.github.io/Learn-Around-the-Board/" target="_blank" rel="noopener">https://hghezzi.github.io/Learn-Around-the-Board/</a> and click <strong>Play the demo</strong> (16S rRNA sequencing) or <strong>Try a different subject</strong> (Intro Statistics). Continue to the setup, choose <strong>Solo</strong>, a topic (then <strong>Confirm selection</strong>) and <strong>Start game →</strong>, then answer the survey and roll a few times. Click <strong>End game</strong> to see the end of a session.</li>
 <li><strong>Make your question file.</strong> Pick one of two routes:<ul>
 <li><strong>Do it yourself:</strong> save the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a> to your computer (right-click the link, then <strong>Save link as…</strong>) and open it in Google Sheets (<strong>File → Import → Upload</strong>). Keep the header row and replace the rows with your own questions. <a href="#designing-the-input-file">Designing the input file</a> explains every column.</li>
-<li><strong>Let Claude draft it:</strong> the <a href="#generating-questions-with-claude-optional">question-writer skill</a> interviews you about your course and writes a complete, checked file for you to review.</li>
+<li><strong>Let an AI assistant draft it:</strong> the <a href="#generating-questions-with-an-ai-assistant-optional">question-writer skill</a> interviews you about your course and writes a complete, checked file for you to review.</li>
 </ul>
 </li>
 <li><strong>Check it.</strong> Download it as <strong>Tab-separated values (.tsv)</strong> (in Google Sheets: <strong>File → Download</strong>), load it in the game with <strong>Upload</strong> and read the <a href="#checking-your-file">file check</a>. Fix every red item.</li>
@@ -76,12 +76,12 @@
 <p><strong>Before class:</strong> play your own file once, with a 2-player game, from start to results screen, on the kind of computer students will use. It takes about 10 minutes and catches almost every problem.</p>
 <h2 id="introduction">Introduction</h2>
 <p>Educational practices are constantly evolving, moving away from passive absorption towards active engagement. Growing up in a memorization-heavy system, I experienced firsthand the limitations of rote learning and the powerful impact that active, student-centered strategies can have on both motivation and long-term retention. As instructors, our primary goal is to support such deeper learning, but we should not view this as a strictly rigid or purely serious process.</p>
-<p>This is where the potential of playful pedagogy becomes transformative. By integrating game mechanics such as competition, resource management, and immediate feedback into the curriculum, we can create a dynamic environment where students feel safe to fail and eager to try again. The game I developed, Learn Around the Board (LAB; called Science Around the Board until October 2026), leverages these principles to turn reviewing into an engaging learning cycle. This manual will guide you through that transition, showing you how to align the dynamic energy of a board game with the rigorous learning objectives of your course.</p>
+<p>This is where playful pedagogy helps. Game mechanics such as competition, resource management and immediate feedback give students a place where it is safe to fail and worth trying again. I built Learn Around the Board (LAB; called Science Around the Board until October 2026) on these ideas to turn a review session into a game. This guide shows you how to set it up and how to tie it to the learning objectives of your course.</p>
 <h2 id="definitions">Definitions</h2>
 <h3 id="what-is-playful-pedagogy">What is playful pedagogy?</h3>
 <p>Playful pedagogy is an instructional approach that integrates the structures and spirit of play (curiosity, experimentation and social interaction) into the learning process. In this model, teachers become facilitators rather than remaining the center of the classroom. This shift establishes a &quot;safe space&quot; where students can take risks, make mistakes, and learn iteratively without the immediate anxiety of grade penalties.</p>
 <h3 id="what-is-learn-around-the-board">What is Learn Around the Board?</h3>
-<p>Learn Around the Board is a customizable, web-based, open-source educational platform developed to gamify the learning of complex topics.</p>
+<p>Learn Around the Board is a free, customizable web game for reviewing complex topics.</p>
 <ul>
 <li><strong>Setup:</strong> instructors provide a question file in tab-separated values (.tsv) format, plus optional images. One to four players share a computer and load the file, or simply open a game link the instructor shares.</li>
 <li><strong>Pre-game survey:</strong> before starting, each player completes a short pre-assessment.</li>
@@ -96,7 +96,7 @@
 <li><strong>Post-game survey:</strong> afterwards, players answer the same survey again, so instructors can track learning.</li>
 </ul>
 <p>The game leverages key pedagogical frameworks, such as the BOPPPS model of lesson design, along with active learning techniques and frequent low-stakes assessments to incentivize and scaffold learning. Instructors should include explanations with each question to provide frequent learning opportunities.</p>
-<p>While originally designed for a 4th-year undergraduate research course in Microbiology, the modular nature of the game engine works seamlessly with absolutely any topic, as the content is determined by the input file. Its versatility is limitless: I have used the exact same engine to run advanced genomics workshops and to host a RuPaul’s Drag Race trivia night with my wife! The built-in <em>Intro Statistics</em> example shows the same engine with a completely different subject.</p>
+<p>While originally designed for a 4th-year undergraduate research course in Microbiology, the game works with any topic, because all the content comes from the question file. I have used the exact same engine to run advanced genomics workshops and to host a RuPaul’s Drag Race trivia night with my wife! The built-in <em>Intro Statistics</em> example shows the same engine with a completely different subject.</p>
 <h2 id="why-use-learn-around-the-board">Why use ‘Learn Around the Board’?</h2>
 <p>Successfully leveraging play in the classroom requires aligning activities with the learning objectives. Misalignment, requiring effort allocation towards tasks that do not move students forward in the learning process, can be counterproductive by decreasing motivation and attention. It is critical to be intentional, ensuring games align with Learning Outcomes (LOs), and that the fun does not distract from the learning. A useful strategy when brainstorming playful frameworks is to begin thinking about which verb to address in Bloom’s Taxonomy.</p>
 <p>In my experience as an instructor, TA, and facilitator I recognised that students often struggle to conceptualise complex class material, frequently performing tasks without understanding the theory behind it. Students frequently “do” tasks without “knowing”, thus the playful activity I had envisioned had to address the Bloom’s verb “understand”, which involves gaining more knowledge through review and practice. Learn Around the Board was built to bridge this gap: it enables students to step back from the rote execution of tasks and confront the conceptual framework that supports them. LAB is suited to test the ability of students to recall and recontextualise class material in novel applications.</p>
@@ -104,7 +104,7 @@
 <h3 id="the-data-sandwich-how-a-session-measures-learning">The “data sandwich”: how a session measures learning</h3>
 <p>Every session wraps the game in measurement, so you learn something about your class each time:</p>
 <ol>
-<li><strong>Pre-game survey (baseline).</strong> Each player rates its confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions drawn at random from your <code>survey</code> rows.</li>
+<li><strong>Pre-game survey (baseline).</strong> Each player rates their confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions from your <code>survey</code> rows. Players sharing a computer get different questions as far as your pool allows, so give 20 or more for 3–4 players.</li>
 <li><strong>Gameplay (the intervention).</strong> Dozens of low-stakes questions, each followed straight away by your explanation. Getting a question wrong costs only in-game money, so mistakes are cheap and memorable.</li>
 <li><strong>Post-game survey (growth).</strong> The same sliders and the same 10 questions again. The end screen shows each player’s score before and after.</li>
 <li><strong>Results file (the record).</strong> Every answer, transaction and survey response, ready for a spreadsheet. See <a href="#what-the-results-contain">What the results contain</a>.</li>
@@ -142,7 +142,7 @@
 <tr>
 <td align="left">Chaos challenges</td>
 <td align="left">Evaluate (metacognition)</td>
-<td align="left">A player must judge whether it knows a rival’s topic well enough to bet on it</td>
+<td align="left">A player must judge whether they know a rival’s topic well enough to bet on it</td>
 </tr>
 </tbody></table>
 <h2 id="important-links">Important links</h2>
@@ -178,8 +178,8 @@
 <td align="left"><a href="https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html" target="_blank" rel="noopener">https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html</a></td>
 </tr>
 <tr>
-<td align="left">Question-writer skill for Claude</td>
-<td align="left"><a href="https://hghezzi.github.io/Learn-Around-the-Board/downloads/lab-question-writer.zip" target="_blank" rel="noopener">Download (.zip)</a></td>
+<td align="left">Question-writer skill for AI assistants</td>
+<td align="left"><a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest" target="_blank" rel="noopener">Download from Releases</a></td>
 </tr>
 <tr>
 <td align="left">Results collector for Google Sheets</td>
@@ -195,10 +195,8 @@
 </tr>
 </tbody></table>
 <h2 id="how-to-use-learn-around-the-board">How to use ‘Learn Around the Board’</h2>
-<h3 id="choosing-a-topic">Choosing a topic</h3>
-<p>This is probably the most straightforward portion of the guide. While Learn Around the Board was designed for a microbiology course, instructors can use the game engine for absolutely any topic. Pick a subject that is suitable for your course and that aligns with your specific learning outcomes.</p>
 <h3 id="designing-the-input-file">Designing the input file</h3>
-<p>Learn Around the Board requires students to load a file with all questions (required) and any images that the questions reference (optional). The input file must be in Tab-Separated Values (TSV) format, which I recommend creating with Google Sheets, then exporting as <code>.tsv</code> (<strong>File → Download → Tab-separated values</strong>). In Excel, use <strong>File → Save As → Text (Tab delimited) (.txt)</strong>; the game accepts <code>.txt</code> files too, but check that accented letters and symbols such as β survived. The quickest start is to import the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a> into a Sheet and replace its rows. Column names are case-sensitive:</p>
+<p>Learn Around the Board requires students to load a file with all questions (required) and any images that the questions reference (optional). The input file must be in Tab-Separated Values (TSV) format, which I recommend creating with Google Sheets, then exporting as <code>.tsv</code> (<strong>File → Download → Tab-separated values</strong>). In Excel, use <strong>File → Save As → Text (Tab delimited) (.txt)</strong>; the game accepts <code>.txt</code> files too, but accented letters and symbols such as β are often lost, so Google Sheets is the safer choice. The quickest start is to import the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a> into a Sheet and replace its rows. Column names are case-sensitive:</p>
 <table>
 <thead>
 <tr>
@@ -293,12 +291,12 @@
 <td align="left"><code>0.5</code> or <code>5%</code></td>
 </tr>
 </tbody></table>
-<p>While the table above provides a quick reference, understanding how these columns interact is the key to mastering Learn Around the Board. The game engine reads your TSV file and dynamically constructs the board, the menus and the pre- and post-game surveys based entirely on the text you provide. For example files, see the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv" target="_blank" rel="noopener">16S demo file</a>, which includes questions with images, or the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a>, which uses every question format in a non-biology subject. The <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md" target="_blank" rel="noopener">complete format reference</a> covers every rule in detail.</p>
+<p>While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and builds the board, the menus and the surveys from it. For example files, see the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv" target="_blank" rel="noopener">16S demo file</a>, which includes questions with images, or the <a href="https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv" target="_blank" rel="noopener">Intro Statistics example</a>, which uses every question format in a non-biology subject. The <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md" target="_blank" rel="noopener">complete format reference</a> covers every rule in detail.</p>
 <h4 id="board-hierarchy-and-organization">Board hierarchy and organization</h4>
 <p>These columns act as the blueprint for your game. They tell the engine where to place questions and how to organize the main menu.</p>
 <ul>
-<li><strong>bigTopic and module:</strong> these define where your game lives in the setup menu. For example, if your bigTopic is &quot;Microbiology&quot; and your module is &quot;16S Sequencing&quot;, students will select those options to start.<ul>
-<li><em>Pro-tip:</em> you can use comma-separated lists here. If a question applies to several modules (e.g. &quot;16S Sequencing, Whole Genome Sequencing&quot;), the engine pulls it into both games automatically. A blank cell means &quot;use in every game&quot;.</li>
+<li><strong>bigTopic and module:</strong> these define where your game lives in the setup menu. For example, if your bigTopic is &quot;Statistics&quot; and your module is &quot;Inference&quot;, students will select those options to start.<ul>
+<li><em>Pro-tip:</em> you can use comma-separated lists here. If a question applies to several modules (e.g. &quot;Inference, Regression&quot;), the engine pulls it into both games automatically. A blank cell means &quot;use in every game&quot;.</li>
 </ul>
 </li>
 <li><strong>theme (the 4 sides):</strong> the engine uses the first four unique themes it finds (in <code>property</code> and <code>milestone</code> rows) to build the four sides of the board. Think of a theme as a major chapter of your module. Put your rows in theme order, because the order sets the board layout.</li>
@@ -312,7 +310,7 @@
 <li><strong>milestone:</strong> harder, comprehensive questions used for the corner exams. Students must answer 5 out of 6 correctly to capture a milestone, so provide at least 6, and ideally 8–10, per theme.</li>
 <li><strong>core:</strong> questions for the four core tiles (the first <code>core</code> row’s subtheme names them, e.g. “UNIX” or “Statistics”), shared across the board.</li>
 <li><strong>mishap:</strong> the wildcards, random events drawn when a player lands on a Wildcard tile. Write the event text in the <code>question</code> column, including the amount, e.g. <em>&quot;Someone left the freezer open! (-$100)&quot;</em> or <em>&quot;Scholarship awarded! (+$150)&quot;</em>. The game charges or pays exactly that amount (without an amount: +$50 if the text contains a +, otherwise −$100). Put a fun fact or practical lesson in the <code>explanation</code> column. Theme them to your subject: a history course might use <em>&quot;Archive flooded! (-$100)&quot;</em>. Without <code>mishap</code> rows, the game uses general built-in cards with study tips.</li>
-<li><strong>survey / confidence:</strong> these rows bypass the board and form the pre-game and post-game assessments. Ten <code>survey</code> questions are drawn at random for each player, and the same ones are asked again after the game. <code>confidence</code> rows are statements (e.g. <em>&quot;I can explain how DADA2 denoises reads&quot;</em>) shown as 0–10 sliders, the same for every player.</li>
+<li><strong>survey / confidence:</strong> these rows bypass the board and form the pre-game and post-game assessments. Ten <code>survey</code> questions are drawn at random for each player, and the same ones are asked again, in a new order, after the game. <code>confidence</code> rows are statements (e.g. <em>&quot;I can explain what a p-value means&quot;</em>) shown as 0–10 sliders, the same for every player.</li>
 <li><strong>config:</strong> optional settings, not questions (see <a href="#config-rows-optional-settings">Config rows</a> below).</li>
 </ul>
 </li>
@@ -446,7 +444,7 @@
 </ul>
 <h4 id="spreadsheet-pitfalls">Spreadsheet pitfalls</h4>
 <ul>
-<li><strong>Cells that start with <code>=</code>, <code>+</code> or <code>-</code></strong> (for example a command-line flag such as <code>--p-sampling-depth</code>) are turned into formulas by Google Sheets and Excel, and export as <code>#NAME?</code>. Type an apostrophe first (<code>&#39;--p-sampling-depth</code>), or wrap the text in backticks, then check the exported file.</li>
+<li><strong>Cells that start with <code>=</code>, <code>+</code> or <code>-</code></strong> (for example a command-line flag such as <code>--verbose</code>) are turned into formulas by Google Sheets and Excel, and export as <code>#NAME?</code>. Type an apostrophe first (<code>&#39;--verbose</code>), or wrap the text in backticks, then check the exported file.</li>
 <li><strong>No line breaks or tabs inside a cell.</strong> The file is split on tabs and line breaks, so either one breaks the row.</li>
 <li><strong>Keep <code>type</code> values lowercase</strong> (<code>survey</code>, not <code>Survey</code>): survey and confidence rows are matched exactly.</li>
 <li>Lines that start with <code>#</code> are ignored, so you can leave notes to yourself in the file.</li>
@@ -466,7 +464,7 @@
 <li><strong>Red items</strong> will break the game or make a question impossible to answer correctly. Examples: fewer than 4 themes, a <code>correctIndex</code> that doesn’t point to an option, or a theme with no milestone questions.</li>
 <li><strong>Yellow notes</strong> (click to expand) are suggestions. Examples: too few survey questions, wildcards without an amount, or ignored rows.</li>
 <li><strong>Answer cues</strong> are yellow notes about question quality. Test-wise students pick the longest or most detailed option, avoid options with &quot;always&quot; or &quot;never&quot;, and pick the option that repeats the question&#39;s words. The checker measures how well each of these blind strategies would score on your file. For four options, chance is 25%; if &quot;pick the longest option&quot; would score, say, 60%, students can win without knowing the content. Fix it by making the wrong options as long and as detailed as the right one (real misconceptions, not padding), or by moving the extra detail from the correct option into the explanation.</li>
-<li><strong>Spreadsheet errors</strong> such as <code>#NAME?</code> or <code>#ERROR!</code> are red items. Excel and Google Sheets turn text starting with <code>-</code>, <code>+</code>, <code>=</code> or <code>@</code> (for example <code>--p-sampling-depth</code>) into a formula, so the checker also warns about such cells before a spreadsheet damages them. Wrap commands in backticks. A cell starting with an apostrophe may lose it in a spreadsheet; use double quotes for quoted speech.</li>
+<li><strong>Spreadsheet errors</strong> such as <code>#NAME?</code> or <code>#ERROR!</code> are red items. The checker also warns about cells a spreadsheet would turn into formulas (see <a href="#spreadsheet-pitfalls">Spreadsheet pitfalls</a>) and about cells starting with an apostrophe, which a spreadsheet may drop.</li>
 <li><strong>Several games in one file:</strong> the answer-cue figures are given for each game (topic and module) as well as for the whole file, and the milestone exams get their own length check.</li>
 <li><strong>Other checks:</strong> select-all questions that almost always have the same number of correct options, short answers that the typo rule would confuse with another term, and a results link that is a Google Form, Sheet or test (<code>/dev</code>) link instead of the collector&#39;s Web app URL (a red item).</li>
 <li><strong>Results are sent to:</strong> the last line of the check says exactly where results will go (the collector, an email address, or nowhere) and whether names are required. Read it before sharing the file.</li>
@@ -474,26 +472,30 @@
 <p>Load your file yourself before class and fix the red items. If you work from the repository, <code>npm run validate-tsv -- my_questions.tsv</code> runs the same checks on the command line.</p>
 <p><figure><img src="images/01-landing.png" alt="The start page" loading="lazy"><figcaption>The start page</figcaption></figure></p>
 <p><figure><img src="images/02-file-check.png" alt="File check after loading the demo file" loading="lazy"><figcaption>File check after loading the demo file</figcaption></figure></p>
-<h4 id="generating-questions-with-claude-optional">Generating questions with Claude (optional)</h4>
-<p>Writing a full question file takes time. The <strong>LAB question-writer</strong> is a skill for Claude (Anthropic’s AI assistant) that does the heavy lifting with you:</p>
+<h4 id="generating-questions-with-an-ai-assistant-optional">Generating questions with an AI assistant (optional)</h4>
+<p>Writing a full question file takes time. The <strong>LAB question-writer</strong> is a skill for an AI assistant that drafts the file with you:</p>
 <ol>
 <li>It asks about your course, level, learning objectives and session length, and reads any notes or slides you share.</li>
 <li>It proposes a board layout (4 themes × 2 subthemes, mapped to your objectives) for your approval.</li>
 <li>It writes the questions, with distractors based on common misconceptions and explanations that address them. It can also draw simple figures.</li>
 <li>It checks the file with the same rules as the game and hands you a ready-to-load <code>.tsv</code>.</li>
 </ol>
-<p>To use it:</p>
+<p>I wrote and tested it with Claude. The same skill format also works in ChatGPT, OpenAI Codex and the Gemini command line, following each company&#39;s published steps; I haven&#39;t tested those myself.</p>
+<p>Download it only from the project&#39;s <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest" target="_blank" rel="noopener">Releases page</a>. Each release lists SHA-256 checksums, and the files carry a GitHub attestation you can check with <code>gh attestation verify lab-question-writer.zip -R hghezzi/Learn-Around-the-Board</code>.</p>
 <ul>
-<li><strong>In Claude (claude.ai or the desktop app):</strong> download the <a href="https://hghezzi.github.io/Learn-Around-the-Board/downloads/lab-question-writer.zip" target="_blank" rel="noopener">skill zip</a> and add it in Claude’s skills settings (Customize → Skills). When I update the skill, download the zip again and replace the old one.</li>
-<li><strong>In Claude Code:</strong> install it as a plugin. Type <code>/plugin marketplace add hghezzi/Learn-Around-the-Board</code>, then <code>/plugin install lab-question-writer@lab</code>. To get later versions, run <code>/plugin marketplace update lab</code> (or turn on auto-update for the marketplace in <code>/plugin</code>). If you work in the project repository itself, the skill also loads by itself.</li>
+<li><strong>Claude (claude.ai or the desktop app):</strong> download <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer.zip" target="_blank" rel="noopener"><code>lab-question-writer.zip</code></a>, turn on code execution in Claude&#39;s settings, and upload the zip under Customize → Skills. Start a new chat to use it.</li>
+<li><strong>Claude Code:</strong> type <code>/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0</code>, then <code>/plugin install lab-question-writer@lab</code>. The <code>#v1.0.0</code> pins a release that can&#39;t change; to move to a newer one, add the marketplace again with the new version number.</li>
+<li><strong>ChatGPT:</strong> upload the same zip under Skills (check that your plan includes Skills). Otherwise, make a custom GPT: paste <code>SKILL.md</code> into its instructions, upload the other files as knowledge, and turn on code interpreter.</li>
+<li><strong>OpenAI Codex or the Gemini command line:</strong> unzip it into <code>~/.codex/skills/</code> or <code>~/.gemini/skills/</code>.</li>
+<li><strong>Gemini app:</strong> Gems can&#39;t run the checking scripts, so use <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer-gem-kit.zip" target="_blank" rel="noopener"><code>lab-question-writer-gem-kit.zip</code></a>: paste <code>INSTRUCTIONS.md</code> into a new Gem and upload the other files as its knowledge. The Gem writes the file; the game checks it when you load it.</li>
 </ul>
 <p>Then ask, for example: <em>&quot;Make a Learn Around the Board game reviewing enzyme kinetics for second-year biochemistry.&quot;</em> Always review generated questions before using them in class; you know what your students were actually taught.</p>
 <blockquote>
-<p><strong>Before you share any file with Claude, think about privacy.</strong> The skill runs in your own Claude conversation, so everything you upload or paste (notes, slides, spreadsheets, past results) is read by Claude and handled by Anthropic under your Claude account&#39;s terms and privacy settings. Learn Around the Board never receives it. So:</p>
+<p><strong>Before you share any file with an AI assistant, think about privacy.</strong> The skill runs in your own conversation, so everything you upload or paste (notes, slides, spreadsheets, past results) is read by the assistant and handled by its company under your account&#39;s terms and privacy settings. Learn Around the Board never receives it. So:</p>
 <ul>
-<li><strong>Remove student information first:</strong> names, student numbers, emails, grades, accommodations and any other personal or sensitive data. The skill keeps such data out of the question file and warns you if it finds some, but by then Claude has already read it.</li>
+<li><strong>Remove student information first:</strong> names, student numbers, emails, grades, accommodations and any other personal or sensitive data. The skill keeps such data out of the question file and warns you if it finds some, but by then the assistant has already read it.</li>
 <li><strong>Share only what you&#39;re allowed to share:</strong> no live exams, licensed test banks, unpublished research or other confidential material.</li>
-<li><strong>Use your institution&#39;s Claude account if it has one</strong> (Claude for Education or Enterprise), and follow its rules on what may be uploaded. On a personal account, check your privacy settings, including whether your chats may be used to improve Claude, before you upload course materials.</li>
+<li><strong>Use your institution&#39;s account if it has one</strong>, and follow its rules on what may be uploaded. On a personal account, check your privacy settings, including whether your chats may be used to train the assistant, before you upload course materials.</li>
 </ul>
 </blockquote>
 <p>The skill follows your materials: it writes to your course&#39;s notation, terms and worked examples, points out errors it finds in your notes before writing, and lists by row which facts go beyond what you gave it so you can check them. It computes every number and runs every code snippet before putting them in a question. It also follows a few ground rules:</p>
@@ -503,9 +505,9 @@
 <li><strong>Copyright and exams:</strong> it writes original questions rather than copying a publisher&#39;s test bank, and won&#39;t put upcoming exam questions in a game that shows every answer.</li>
 <li><strong>Clinical and sensitive topics:</strong> it asks you to check doses against your institution&#39;s references and follows safe-messaging practice for topics such as suicide.</li>
 </ul>
-<p>I tested these rules with simulated instructors across eleven very different requests (with materials and without, in Spanish, editing an existing file, impossible requests, a roster pasted by mistake, hidden instructions in notes), with independent reviewers checking safety, teaching quality, fidelity to the materials and fit with the game.</p>
+<p>I tested these rules on a range of practice requests, including a class list pasted by mistake and notes with hidden instructions.</p>
 <h4 id="optional-encrypting-your-questions-file">Optional: encrypting your questions file</h4>
-<p>Since the question file you distribute to students also contains the answers, I created an <a href="https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html" target="_blank" rel="noopener">encryptor tool</a>. Type a class password, choose your <code>.tsv</code> file and click <strong>Download .lock File</strong>; the encryption happens in your browser and the file is never uploaded. Share the <code>.lock</code> file together with the password; when students open it, the game asks for the class password. Check the plain <code>.tsv</code> before encrypting it, and keep it: a <code>.lock</code> file can&#39;t be opened without its password. Encryption keeps casual eyes off the answer key; it is not meant as strong security, since every student knows the password.</p>
+<p>Since the question file you distribute to students also contains the answers, I created an <a href="https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html" target="_blank" rel="noopener">encryptor tool</a>. Type a class password, choose your <code>.tsv</code> file and click <strong>Download .lock file</strong>; the encryption happens in your browser and the file is never uploaded. Share the <code>.lock</code> file together with the password; when students open it, the game asks for the class password. Check the plain <code>.tsv</code> before encrypting it, and keep it: a <code>.lock</code> file can&#39;t be opened without its password. Encryption keeps casual eyes off the answer key; it is not meant as strong security, since every student knows the password.</p>
 <h3 id="sharing-the-game-with-students">Sharing the game with students</h3>
 <p>Students can load your questions in three ways:</p>
 <ul>
@@ -530,7 +532,7 @@
 <p>Players compete to achieve one of two victory conditions:</p>
 <ol>
 <li><strong>Last player standing:</strong> be the last player that has not been eliminated by bankruptcy.</li>
-<li><strong>Highest net worth:</strong> when the session timer runs out, or when you ask players to click <strong>End game</strong>, the player with the highest net worth (cash plus what it paid for the properties and upgrades it still owns) wins.</li>
+<li><strong>Highest net worth:</strong> when the session timer runs out, or when you ask players to click <strong>End game</strong>, the player with the highest net worth (cash plus what they paid for the properties and upgrades they still own) wins.</li>
 </ol>
 <p>Milestones don&#39;t win the game on their own. They earn Chaos Tokens and add to a player’s net worth, so mastery still pays off.</p>
 <h3 id="game-setup">Game setup</h3>
@@ -539,7 +541,7 @@
 <li><strong>How many players?</strong> <em>Solo</em> or 2, 3 or 4 players sharing the computer (each player can be one student or a small group);</li>
 <li><strong>Session length:</strong> <em>No timer</em>, or 30, 45, 60 or 90 minutes;</li>
 <li><strong>Where do players play?</strong> <em>On this computer</em> (players take turns at one screen), or <em>On their own devices (beta)</em>: see <a href="#online-play-beta">Online play (beta)</a>;</li>
-<li><strong>Choose a topic</strong>, then the module under <strong>Select module</strong>.</li>
+<li><strong>Choose a topic</strong>, then the module under <strong>Select module</strong>, and click <strong>Confirm selection</strong>.</li>
 </ul>
 <p><figure><img src="images/04-setup.png" alt="Game setup: number of players, session length and topic" loading="lazy"><figcaption>Game setup: number of players, session length and topic</figcaption></figure></p>
 <p><figure><img src="images/03-module.png" alt="Choosing a module" loading="lazy"><figcaption>Choosing a module</figcaption></figure></p>
@@ -551,7 +553,7 @@
 <ol>
 <li>Load your question file as usual and continue to the setup. Choose the number of players, then <strong>Where do players play? → On their own devices (beta)</strong>, a topic, and <strong>Open the online room →</strong>.</li>
 <li>The lobby shows a <strong>room code</strong> (for example <em>V7B-5NB</em>) and a <strong>join link</strong>. Put the code on the projector or post the link in your course chat.</li>
-<li>Players open the game, choose <strong>Join an online game</strong> on the start page and type the code (or open the link), then pick their player (<em>Play as Red Player</em>, …). A group can share one device, and a player can also play on the host computer: click <strong>Play on this computer</strong> next to it.</li>
+<li>Players open the game, choose <strong>Join an online game</strong> on the start page and type the code (or open the link), then click <strong>Play as this player</strong> next to their player. A group can share one device, and a player can also play on the host computer: click <strong>Play on this computer</strong> next to it.</li>
 <li>When every player has a device (or &quot;On this computer&quot;), click <strong>Start the game →</strong>.</li>
 </ol>
 <p><figure><img src="images/11-online-lobby.png" alt="The host's lobby: the room code, the join link and who plays which player" loading="lazy"><figcaption>The host's lobby: the room code, the join link and who plays which player</figcaption></figure></p>
@@ -598,14 +600,14 @@
 </li>
 <li><strong>Milestones (corner exams):</strong> capturing a corner requires more than money; it requires mastery. A player needs $500 to attempt the exam and must answer 5 out of 6 questions on that side’s theme; a second mistake ends the exam. A player that passes pays $500, captures the corner and earns a Chaos Token; a player that fails pays nothing. Landing on a rival’s milestone means a $250 fee, or an expert challenge (the same 6-question exam) that halves it.</li>
 <li><strong>Core tiles:</strong> tiles with questions from your <code>core</code> rows. They are bought ($200) and defended like properties, with a rent of $50 for each core tile the owner holds ($50 with one, $100 with two, up to $200 with all four).</li>
-<li><strong>Wildcard tiles:</strong> draw a random card from your <code>mishap</code> rows that pays or costs the amount written on it (e.g. &quot;Scholarship awarded! +$200&quot; or &quot;Contamination! -$100&quot;), with a fun fact.</li>
+<li><strong>Wildcard tiles:</strong> draw a random card from your <code>mishap</code> rows that pays or costs the amount written on it (e.g. &quot;Scholarship awarded! +$200&quot; or &quot;Laptop battery died! -$100&quot;), with a fun fact.</li>
 </ul>
 <p><figure><img src="images/07-question.png" alt="A question. Options are shuffled each time; other formats show checkboxes, a number box, a text box or a list to reorder" loading="lazy"><figcaption>A question. Options are shuffled each time; other formats show checkboxes, a number box, a text box or a list to reorder</figcaption></figure></p>
 <p><figure><img src="images/08-feedback.png" alt="Feedback after an answer, with the correct answer and your explanation" loading="lazy"><figcaption>Feedback after an answer, with the correct answer and your explanation</figcaption></figure></p>
 <h3 id="advanced-mechanics-upgrades-and-chaos">Advanced mechanics: upgrades and chaos</h3>
 <p>To keep engagement high in the later stages of the session, the engine includes two advanced mechanics. Players use both from the buttons in the centre of the board during their turn, before rolling.</p>
 <ul>
-<li><strong>Upgrades:</strong> if a player owns all the tiles in a subtheme (e.g. all three &quot;Denoising &amp; QC&quot; tiles), they can use the <strong>Upgrades</strong> button to upgrade those tiles evenly, up to four stars. This drastically increases the rent charged to rivals who land there.</li>
+<li><strong>Upgrades:</strong> if a player owns all the tiles in a subtheme (e.g. all three &quot;Hypothesis tests&quot; tiles), they can use the <strong>Upgrades</strong> button to upgrade those tiles evenly, up to four stars. This drastically increases the rent charged to rivals who land there.</li>
 <li><strong>Chaos Tokens:</strong> capturing a milestone awards a Chaos Token. A token can be spent on a Chaos Challenge (the <strong>Chaos tokens</strong> button) against a rival’s property: answer a question from that property’s own subtheme correctly to take it for half its price (paid to its owner), or pay a small fine. Either way the token is used up and the player’s turn ends without a roll. A complete set (all three tiles of a subtheme, upgraded or not) is protected and can’t be challenged, and the Challenge button stays off until the player can afford the price. Once all four milestones have been captured, Chaos Tokens can be bought for $500.</li>
 </ul>
 <h3 id="bankruptcy-and-the-rescue-quiz">Bankruptcy and the Rescue Quiz</h3>
@@ -642,7 +644,7 @@
 </thead>
 <tbody><tr>
 <td align="left">Starting cash (each player)</td>
-<td align="left">$2,500 solo · $2,000 with 2 players · $1,500 with 3 · $1,250 with 4. Fewer players get more turns each and need more cash; these amounts, chosen with a simulation of 3,000 games per setting, keep the pressure on cash similar for 2–4 players</td>
+<td align="left">$2,500 solo · $2,000 with 2 players · $1,500 with 3 · $1,250 with 4. Fewer players get more turns each and need more cash; these amounts were tuned by simulation so cash feels equally tight with 2–4 players</td>
 </tr>
 <tr>
 <td align="left">Lap bonus (passing START)</td>
@@ -696,7 +698,7 @@
 <h2 id="endgame-dynamics">Endgame dynamics</h2>
 <p>The game ends when only one player is left standing, when the session timer runs out (the timer turns orange in the last 5 minutes), or when a player clicks <strong>End game</strong> and confirms with <strong>Yes, end the game</strong>. A <strong>Final Standings</strong> screen ranks the players by net worth and names the winner. After <strong>End game</strong>, players can still go <strong>Back to game</strong> if they clicked it by mistake; <strong>Continue to post-survey</strong> moves on.</p>
 <p><figure><img src="images/09-standings.png" alt="Final standings" loading="lazy"><figcaption>Final standings</figcaption></figure></p>
-<p>Next, every player completes the post-game survey: the same confidence sliders and questions as before the game. The end screen (<strong>Session complete</strong>) then shows each player’s survey scores before and after the game, and students hand in their results.</p>
+<p>Next, every player completes the post-game survey: the same confidence sliders and the same questions as before the game, in a new order. The end screen (<strong>Session complete</strong>) then shows each player’s survey scores before and after the game, and students hand in their results.</p>
 <p><figure><img src="images/10-summary.png" alt="The results screen when the question file sets a results Sheet and an email address. Without config rows, only Download appears" loading="lazy"><figcaption>The results screen when the question file sets a results Sheet and an email address. Without config rows, only Download appears</figcaption></figure></p>
 <h3 id="collecting-results">Collecting results</h3>
 <p>On the end screen, students type the names or student IDs of everyone playing as each player, then hand in the results in one of three ways. You choose which ones appear with config rows in your question file (see <a href="#config-rows-optional-settings">Config rows</a>):</p>
@@ -795,9 +797,9 @@
 <h3 id="backward-design-aligning-with-learning-outcomes-los">Backward design: aligning with Learning Outcomes (LOs)</h3>
 <p>Before writing a single question, start with your Learning Outcomes. What exactly should students be able to do by the end of this session? Once your LOs are clearly defined, map them directly to the game’s mechanics:</p>
 <ul>
-<li><strong>Foundational knowledge (properties):</strong> use standard property tiles to test basic recall and terminology. If an LO is &quot;Define the function of 16S rRNA&quot;, it belongs on a property tile.</li>
+<li><strong>Foundational knowledge (properties):</strong> use standard property tiles to test basic recall and terminology. If an LO is &quot;Define a confidence interval&quot;, it belongs on a property tile.</li>
 <li><strong>Synthesis and application (milestones):</strong> the four corner milestones represent mastery. Reserve your highest-order thinking questions for these exams. If an LO is &quot;Analyze a pipeline output to troubleshoot denoising errors&quot;, that scenario is better suited to a milestone quiz. Ordering questions (put the steps of a workflow in order) work especially well here.</li>
-<li><strong>Practical realities (wildcards):</strong> use your <code>mishap</code> rows to teach practical realities or common pitfalls that do not fit neatly into a question format (e.g. &quot;You forgot to balance the centrifuge! (-$100)&quot;).</li>
+<li><strong>Practical realities (wildcards):</strong> use your <code>mishap</code> rows to teach practical realities or common pitfalls that do not fit neatly into a question format (e.g. &quot;You forgot to save your work before the deadline! (-$100)&quot;).</li>
 </ul>
 <p>Learn Around the Board was originally designed for review-style sessions, so it is naturally better suited to “recall”, “understand” or “apply” learning objectives than to “create” levels.</p>
 <h3 id="crafting-the-question-file">Crafting the question file</h3>
@@ -805,7 +807,7 @@
 <ul>
 <li><strong>Write plausible distractors:</strong> do not use throwaway joke answers. Every incorrect option should represent a common student misconception. When a student chooses a distractor, it reveals a specific gap in their mental model.</li>
 <li><strong>Don&#39;t let the answer give itself away:</strong> keep every option the same length, detail and grammar as the correct one. A careful author tends to make the correct answer the longest and most qualified option, and students quickly learn to pick it. Cover the question, read only the options, and ask whether you could guess. The file checker measures this for you.</li>
-<li><strong>Leverage the explanation column:</strong> this is your most powerful teaching tool in the game. Do not just write &quot;Incorrect&quot;. Use this space to immediately correct the specific misconception tied to the distractors. Immediate, targeted feedback at the exact moment of failure is what transforms this from a quiz into a learning tool.</li>
+<li><strong>Use the explanation column:</strong> this is where most of the teaching happens. Do not just write &quot;Incorrect&quot;. Correct the specific misconception behind the wrong options. Feedback at the moment a student gets it wrong is what makes the game more than a quiz.</li>
 <li><strong>Write separate survey questions:</strong> make the <code>survey</code> questions parallel to the board content (same LOs) but not copies of board questions, so the post-game survey measures learning rather than memory of an exact question.</li>
 </ul>
 <h3 id="adapting-the-game-to-any-subject">Adapting the game to any subject</h3>
@@ -847,7 +849,7 @@
 <li><strong>Pre-assessment (10 mins):</strong> have students load the game and complete the mandatory pre-game survey. This establishes a metacognitive baseline for their confidence and current knowledge.</li>
 <li><strong>Participatory learning (45 mins):</strong> this is the gameplay phase. Set the session timer to 45 minutes so the game ends on time by itself. Step back and become the Game Master, and let the competitive tension and &quot;hard fun&quot; drive the engagement. Encourage players to read the explanations out loud.</li>
 <li><strong>Post-assessment (10 mins):</strong> when the timer ends the game, students check the final standings, complete the post-game survey and send or download their results.</li>
-<li><strong>Summary / debrief (8 mins):</strong> do not skip this! Ask the room: &quot;Which side of the board was the hardest to defend?&quot; or &quot;What was the most surprising thing you learned from a mistake?&quot; Harvesting the play into conscious realization is critical.</li>
+<li><strong>Summary / debrief (8 mins):</strong> do not skip this! Ask the room: &quot;Which side of the board was the hardest to defend?&quot; or &quot;What was the most surprising thing you learned from a mistake?&quot; This is where students turn what happened in the game into what they learned.</li>
 </ol>
 <p>While this is only an example, you can certainly explore other lesson-design strategies such as the CARD model or 5E lesson planning.</p>
 <h2 id="common-challenges">Common challenges</h2>
@@ -872,146 +874,26 @@
 <p>Learn Around the Board is free for teaching, learning and research, and that won&#39;t change. Universities, colleges, schools and other public or charitable institutions can use it, adapt it and even host their own copy, whatever their funding. The code is under the <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/LICENSES/PolyForm-Noncommercial-1.0.0.md" target="_blank" rel="noopener">PolyForm Noncommercial License 1.0.0</a>, and this guide, the example question files and the images are under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: please credit me and share adapted guides or question files under the same terms.</p>
 <ul>
 <li><strong>Your question files are yours.</strong> A file you write, by hand or with the question-writer skill, belongs to you, and you choose how to share it.</li>
-<li><strong>Commercial use needs my permission:</strong> selling the game, hosting it for paying customers or building it into a paid product. Get in touch through <a href="https://github.com/hghezzi" target="_blank" rel="noopener">GitHub</a>.</li>
 <li>If you publish a modified version, give it a different name.</li>
 </ul>
 <p>The full terms are in the <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> file.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>Stepping away from the podium and handing control of the review session over to a board game can feel like a leap of faith. As instructors, we are often trained to deliver content efficiently, and the noisy, debate-filled environment of a gamified workshop is a stark contrast to a quiet lecture hall. However, as you will quickly discover during your first session with Learn Around the Board, that noise is the sound of active, collaborative learning.</p>
-<p>By leaning into playful pedagogy, we accomplish much more than simply reviewing material; we fundamentally change the students&#39; relationship with the content. We replace the anxiety of high-stakes testing with the &quot;hard fun&quot; of strategic competition, loss aversion and immediate feedback. The magic circle of the game board creates a space where failure is not only safe, but structurally necessary for growth.</p>
-<p>Whether your students are defending the nuances of a microbiome data pipeline, troubleshooting laboratory equipment, or dominating a pop-culture trivia night, the underlying mechanism remains the same: they are engaged, they are thinking critically, and they are harvesting their play into conscious understanding.</p>
-<p>Building a great TSV cartridge takes intentional design, and mastering the role of the game master takes practice. But the payoff, watching your students actively conceptualize complex material rather than passively memorizing it, is entirely worth the effort.</p>
+<p>Playing changes how students feel about the material: the stress of a test gives way to the &quot;hard fun&quot; of competition and quick feedback, and a wrong answer costs a few dollars of game money instead of a grade.</p>
+<p>A good question file takes some thought, and running the game gets easier with practice. Seeing students argue about the material instead of memorizing it is worth the effort.</p>
 <p>Welcome to the board, and have a great session!</p>
 <h2 id="whats-new">What’s new</h2>
-<p><strong>October 2026 (update 13): steadier online games and a safer results sheet</strong></p>
+<p><strong>Version 1.0 (December 2026): the first public release</strong></p>
 <ul>
-<li><strong>Online play ignores out-of-turn and repeated presses.</strong> Each device&#39;s button now counts only on the screen it belongs to: a double tap on a slow connection runs once, and a press that arrives after the game has moved on is ignored with a &quot;try again&quot; note. A device can no longer, by accident or on purpose, buy during a rent question, skip rent or start the Rescue Quiz early. All devices need the latest version (they&#39;re told to reload if not).</li>
-<li><strong>Results sheet script, version 3:</strong> a game sent twice is recorded once, a daily row limit protects the Sheet from floods, and the script&#39;s own columns (<code>receivedAt</code>, <code>course</code>…) can&#39;t be overwritten by a submission. To update, paste the <a href="https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs" target="_blank" rel="noopener">new script</a> over the old one and choose <strong>Deploy → Manage deployments → Edit → Version: New version</strong> (the URL stays the same). The old script keeps working.</li>
-<li><strong>Big question files resume reliably.</strong> The autosave stores the question file once and only the game&#39;s progress after each turn, and a notice appears if the browser can&#39;t save (storage full).</li>
+<li><strong>Free for everyone teaching and learning.</strong> There are no paid features, accounts or ads.</li>
+<li><strong>Fairer surveys for players sharing a computer.</strong> Each player gets a different set of survey questions as far as the file allows, in their own order. After the game, each player answers the same questions again, reshuffled, so the before-and-after comparison still holds.</li>
+<li><strong>The question-writer works with more AI assistants.</strong> Besides Claude, it should also work in ChatGPT, OpenAI Codex and the Gemini command line (I haven&#39;t tested those), and there is a kit for Gemini Gems. Download it from the <a href="https://github.com/hghezzi/Learn-Around-the-Board/releases/latest" target="_blank" rel="noopener">Releases page</a>, where each file has a checksum. See <em>Generating questions with an AI assistant</em>.</li>
+<li><strong>Safer results.</strong> The game sends results only to a Google Apps Script results sheet, tells students where their results go, and deletes the saved game once results are sent or downloaded. If you set up a results sheet before December, paste the <a href="https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs" target="_blank" rel="noopener">new collector script</a> and choose <strong>Deploy → Manage deployments → Edit → Version: New version</strong>; it records a game sent twice only once. Your old script keeps working.</li>
+<li><strong>Steadier online play.</strong> A double tap or a late press on a device no longer counts twice or out of turn.</li>
+<li><strong>Smaller fixes.</strong> A refresh during a survey keeps the answers already given; the file check names missing columns with the problems they cause; the bot&#39;s wins get no confetti.</li>
 </ul>
-<p><strong>October 2026 (update 12): safer results and shared computers</strong></p>
-<ul>
-<li><strong>Results go only to a results Sheet collector.</strong> A <code>results_url</code> that isn&#39;t a Google Apps Script Web app (<code>https://script.google.com/macros/s/…/exec</code>) is now ignored by the game and shown as a red item by the file check. Before, any web address was used, so a question file shared by someone else could send students&#39; names and answers to their own server. The collector links from the setup steps keep working unchanged.</li>
-<li><strong>Students see where their results go.</strong> The start page names the course a file sends results for, and says which site a file opened from a link came from. The end screen names the course next to <strong>Send results to instructor</strong>.</li>
-<li><strong>Shared computers:</strong> sending or downloading the results deletes the saved copy of the game, so the next student can&#39;t resume or see it.</li>
-<li><strong>Online play:</strong> room codes and device tokens now use the browser&#39;s cryptographic random generator.</li>
-</ul>
-<p><strong>October 2026 (update 11): a new name, Learn Around the Board (LAB)</strong></p>
-<ul>
-<li><strong>Science Around the Board is now Learn Around the Board (LAB),</strong> to reflect what it has become: a review game for any subject, not only the sciences. The rules, your question files and your results are unchanged.</li>
-<li><strong>New addresses:</strong> the game is at <a href="https://hghezzi.github.io/Learn-Around-the-Board/" target="_blank" rel="noopener">https://hghezzi.github.io/Learn-Around-the-Board/</a>, the guides are <code>LAB_Instructor_Guide.pdf</code> and <code>LAB_Student_Guide.pdf</code>, results files are named <code>lab_results_….csv</code>, and the question-writer skill is <code>lab-question-writer</code> (plugin: <code>/plugin marketplace add hghezzi/Learn-Around-the-Board</code>, then <code>/plugin install lab-question-writer@lab</code>).</li>
-<li><strong>Old files keep working:</strong> encrypted <code>.lock</code> files made before the rename still open, and a results sheet set up with the old collector script keeps receiving results, so you don&#39;t need to change it. For a new sheet, use the <a href="https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs" target="_blank" rel="noopener">new collector</a>.</li>
-</ul>
-<p><strong>October 2026 (update 10): play against the bot, and Enter no longer skips the explanation</strong></p>
-<ul>
-<li><strong>Solo players can play against the bot</strong> (Easy, Medium or Hard) instead of chasing a goal. Its turns show its question, answer and explanation; <strong>Skip ahead</strong> speeds them up. Only the student&#39;s answers count. See <em>Playing against the bot</em>.</li>
-<li><strong>Fixed: pressing Enter skipped the explanation.</strong> Pressing Enter to submit a typed answer (numbers and short answers) also pressed the next button, so the explanation vanished at once, and a right answer could even buy the tile without the player choosing. Enter now only submits, and the result&#39;s buttons ignore key presses for a moment. Keyboard users press Tab to reach <strong>Continue</strong>.</li>
-<li><strong>Results file:</strong> against the bot, a second <code>GAME_RESULT</code> row with a new <code>bot</code> column (other games are unchanged).</li>
-</ul>
-<p><strong>October 2026 (update 9): license</strong></p>
-<ul>
-<li><strong>The code is now under the PolyForm Noncommercial License 1.0.0</strong>, a license written for software. The guides, question files and images stay under CC BY-NC-SA 4.0. Nothing changes for classes: teaching, learning and research use stays free, including for institutions that host their own copy. See <em>License and reuse</em>.</li>
-<li><strong>Your question files are yours</strong>, whether you write them by hand or with the skill.</li>
-</ul>
-<p><strong>October 2026 (update 8): solo play</strong></p>
-<p>These change how solo games play and score. Games with 2–4 players are unchanged.</p>
-<ul>
-<li><strong>Your own tiles pay in solo.</strong> Landing on a tile you own asks one of its questions; a right answer collects its rent from the bank, a wrong one costs $20. Until now, a solo player who bought well got fewer and fewer questions, and cash could only go down.</li>
-<li><strong>A solo goal:</strong> reach a net-worth goal before time runs out ($5,000 in 60 minutes; see <em>Playing solo</em>). The board shows progress towards it, and the end screen shows the goal, the share of correct answers, the milestones and a personal best kept on that computer.</li>
-<li><strong>No chaos tokens in solo.</strong></li>
-<li><strong>Results file:</strong> new <code>OWN_TILE_Q</code> and <code>SOLO_GOAL</code> rows and a <code>SOLO_RENT</code> transaction code (the columns are unchanged).</li>
-</ul>
-<p><strong>October 2026 (update 7): question-writer skill and file checker</strong></p>
-<ul>
-<li><strong>A safer, more faithful question-writer skill.</strong> It now follows your materials closely (notation, examples, conventions), raises errors it finds in your notes, checks every number and code snippet, and keeps to ground rules on student data, copyright, live exams, hidden instructions in uploaded files and sensitive topics. See <em>Generating questions with Claude</em>.</li>
-<li><strong>New file checks:</strong> answer cues for each game in a file and for the milestone exams; cells that a spreadsheet would turn into a formula or strip of an apostrophe; select-all questions that always have the same number of correct options; short answers the typo rule could confuse (absorption/adsorption); and a Google Form or Sheet link given instead of the collector&#39;s link (now a red item).</li>
-<li><strong>&quot;Results are sent to&quot;</strong> is the new last line of the check: it says where results go and whether names are required.</li>
-<li><strong>Short answers: Roman numerals count like numbers.</strong> A typo is never forgiven in a Roman numeral, so &quot;Type II error&quot; is no longer accepted for &quot;Type I error&quot; (nor Photosystem I for II).</li>
-<li><strong>Numeric answers accept a unit:</strong> &quot;12 kg&quot;, &quot;0.5 mL&quot; or &quot;25 °C&quot; counts as the number.</li>
-<li><strong>Required names now hold back Download too.</strong> With <code>ask_names</code> on (the default when results are sent or emailed), <strong>Send</strong>, <strong>Email</strong> and <strong>Download</strong> stay disabled until every player&#39;s names or IDs are typed.</li>
-<li><strong>Updated counts table</strong> for 45-, 60- and 90-minute sessions (see <em>How many questions?</em>).</li>
-<li><strong>Demo file:</strong> nine cells were retyped so they survive a round trip through Excel or Google Sheets. No question or answer changed.</li>
-<li><strong>End game and Exit session ask first.</strong> Both now open a yes/no confirmation (<strong>Yes, end the game</strong> / <strong>No, keep playing</strong>, and <strong>Yes, leave</strong> / <strong>No, stay in the game</strong>), so a stray click can&#39;t end or throw away a game.</li>
-<li><strong>The question-writer skill is now a Claude Code plugin:</strong> <code>/plugin marketplace add hghezzi/Learn-Around-the-Board</code>, then <code>/plugin install lab-question-writer@lab</code>. The zip for claude.ai is updated too.</li>
-<li><strong>A privacy warning before you share materials with Claude:</strong> remove student data and anything confidential first, and check your Claude account&#39;s privacy settings (see <em>Generating questions with Claude</em>).</li>
-<li><strong>The question-writer skill asks about confidence sliders:</strong> whether you want them at all, and which skills they cover (it drafts 4–5 from your learning objectives for you to keep, edit or drop).</li>
-</ul>
-<p><strong>October 2026 (update 6): online play (beta)</strong></p>
-<ul>
-<li><strong>Players on their own devices.</strong> On the setup screen, choose <em>On their own devices (beta)</em>: the host computer opens a room with a code and a link, players join from any computer, tablet or phone, answer their surveys at the same time and play their turns on their own device. Refreshes reconnect by themselves, and a host refresh resumes the same room. Playing on one computer is unchanged and stays the default. See <a href="#online-play-beta">Online play (beta)</a>.</li>
-<li>The start page has <strong>Join an online game</strong>, and the privacy notice explains the connection service online play uses.</li>
-</ul>
-<p><strong>October 2026 (update 5)</strong></p>
-<ul>
-<li><strong>Starting cash depends on the number of players:</strong> $2,500 solo, $2,000 each with 2 players, $1,500 with 3 and $1,250 with 4. Fewer players get more turns and more tiles each, so they need more cash; I chose the amounts with a simulation of 3,000 games per setting so that 2, 3 and 4 players feel a similar squeeze.</li>
-<li><strong>Gentler fees:</strong> landing on a rival&#39;s milestone costs $250 again (it was $625), and a core tile&#39;s rent now grows with the owner&#39;s collection: $50 for each of the 4 core tiles they hold, up to $200.</li>
-<li><strong>&quot;Player&quot; everywhere in the game:</strong> the game now says <em>Red Player</em>, <em>Solo Player</em>, &quot;you pay…&quot; and so on, instead of &quot;team&quot;. A group of students can still share one player. The <code>TEAM_INFO</code> code in the results file is unchanged.</li>
-</ul>
-<p><strong>October 2026 (update 4): gameplay changes.</strong> These change how the game plays and scores.</p>
-<ul>
-<li><strong>Unseen questions first, missed ones later.</strong> The game now asks questions nobody has seen before repeating any, and a question answered wrongly comes back about six turns later (spaced retrieval). Exams, chaos challenges and the Rescue Quiz follow the same rule.</li>
-<li><strong>A tighter economy.</strong> Teams start with $1,500 (was $2,500) and every rent is 2.5 times higher: property rent is 50% of the price, core rent is $300 and a rival&#39;s milestone fee is $625. Debt, liquidation and the Rescue Quiz now happen in real games.</li>
-<li><strong>Net worth counts only money spent.</strong> A tile counts at what its owner paid for it, and each upgrade counts once, as it was charged (it used to count once per tile, so a $160 upgrade added $480). Every sale during liquidation returns exactly half of what was paid.</li>
-<li><strong>Chaos challenges:</strong> a complete set (all three tiles, upgraded or not) can no longer be challenged; using a token ends the turn, and the token is spent whether or not the steal succeeds; the Challenge button stays off until the team can pay the price.</li>
-<li><strong>Fairer short answers.</strong> One typo is now forgiven only in answers of 8 or more characters, never in the first letter or a number, so <code>alkene</code> is no longer accepted for <code>alkane</code>, nor <code>methanol</code> for <code>ethanol</code>.</li>
-<li><strong>Quick rules.</strong> A new game opens with a short <strong>How to play</strong> pop-up; teams can reopen it from the board, and the start page has a <strong>Quick rules</strong> link.</li>
-<li><strong>&quot;Players&quot; instead of &quot;teams&quot; on the setup screen:</strong> choose Solo, 2, 3 or 4 players (each player can still be a small team).</li>
-<li><strong>CSV:</strong> survey rows&#39; <code>selectedIndex</code> is now the option number in your file (1–4, like <code>correctIndex</code>) instead of the shuffled position on screen, and <code>TRANSACTION</code> rows have a <code>timestamp</code>.</li>
-<li><strong>New demo images.</strong> The demo&#39;s five figures were redrawn from made-up data so they can be shared freely; the older hosted images are no longer served. If your own question file used those hosted file names, upload the images with <strong>Optional: upload images</strong> or share them with an image-folder link.</li>
-<li><strong>Automatic deploys:</strong> every change merged into the project goes live after all checks pass.</li>
-</ul>
-<p><strong>October 2026 (update 3)</strong></p>
-<ul>
-<li><strong>Snappier turns.</strong> The pawn moves a little faster and its dialog opens sooner (about half a second saved per roll, about 20 seconds over a 45-minute game). The rules are unchanged.</li>
-<li><strong>Stronger <code>.lock</code> files.</strong> The encryptor now uses modern browser encryption (PBKDF2 and AES-256-GCM) and asks for a password of at least 8 characters. Your existing <code>.lock</code> files still open; re-encrypt them to benefit.</li>
-<li><strong>Everyone gets fixes promptly.</strong> An open game checks for a new version regularly. On an empty start page it reloads by itself; during a session it shows a <strong>Reload</strong> notice and never interrupts the game.</li>
-<li><strong>Results collector, version 2.</strong> The Google Sheet script now rejects oversized or malformed submissions. If you set it up before, paste in the <a href="https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs" target="_blank" rel="noopener">new script</a> and create a new version of the deployment (the URL stays the same).</li>
-<li><strong>Privacy:</strong> changing your mind about analytics switches it off at once and deletes its cookies.</li>
-<li><strong>The file checker now looks for answers that give themselves away.</strong> When the correct option is usually the longest one, students can win without knowing anything. The checker reports how often &quot;always pick the longest option&quot; (or the shortest, or the one that repeats the question&#39;s words) would be right, compared with chance, and lists questions whose correct answer is much longer than the others. It also flags &quot;all of the above&quot;, absolute words such as &quot;always&quot; or &quot;never&quot; that appear only in wrong options, survey questions that repeat a board question, and spreadsheet errors such as <code>#NAME?</code>. See <em>Checking your file</em>.</li>
-<li><strong>Revised demo and statistics questions.</strong> In the 16S demo, picking the longest option used to be right 69% of the time; it is now 21% (chance is 25%). Several questions were corrected (for example, QIIME 2 commands and flags), two questions whose options a spreadsheet had turned into <code>#NAME?</code> were restored, a few questions now use the numeric, ordering, select-all and short-answer formats, and there are six new wildcards.</li>
-<li><strong>The question-writer skill</strong> now checks every batch for these cues before building the file.</li>
-</ul>
-<p><strong>October 2026 (documentation)</strong></p>
-<ul>
-<li><strong>A Student Guide</strong>, on the web and as a printable PDF, explains the rules and how to hand in results in a few minutes. Share it with your class.</li>
-<li><strong>This guide</strong> now starts with a Quick start and adds the scoring numbers at a glance, how many questions to write, spreadsheet pitfalls, ideas for analysing and grading results, and examples for other subjects. It replaces the older separate documentation pages.</li>
-</ul>
-<p><strong>October 2026 (update 2)</strong></p>
-<ul>
-<li><strong>Results can go straight to you.</strong> Students type their names or student IDs on the end screen, then click <strong>Send results to instructor</strong> (an optional Google Sheet you set up once), <strong>Email results to instructor</strong>, or <strong>Download results</strong>. See <a href="#collecting-results">Collecting results</a>.</li>
-<li><strong>Shareable game links.</strong> Paste a link to your question file, for example a published Google Sheet, and give students one link: the questions load by themselves. See <a href="#sharing-the-game-with-students">Sharing the game with students</a>.</li>
-<li><strong>Autosave.</strong> An accidental refresh now offers <strong>Resume your game?</strong> instead of losing the session.</li>
-<li><strong>Install as an app and play offline</strong> after the first visit.</li>
-<li><strong>Password dialog</strong> for encrypted <code>.lock</code> files, with a clear message when the password is wrong.</li>
-<li><strong>Wildcard tiles</strong> (formerly &quot;Chance&quot;), a <strong>lap bonus</strong> for passing START and a new board colour. The rules are unchanged.</li>
-<li><strong>Demo fixes:</strong> every team now gets its survey questions, whatever order you choose the topic and the number of teams in (teams 3 and 4 used to get none); the demo now includes questions with images; image notices list only images that truly can&#39;t be found.</li>
-<li><strong>The in-game &quot;Export CSV&quot; button is gone.</strong> It saved only the game log, so students could hand in an incomplete file. The end screen exports everything, now as <code>lab_results_&lt;topic&gt;_&lt;module&gt;_&lt;date&gt;.csv</code> with a <code>TEAM_INFO</code> row per team.</li>
-<li><strong>&quot;Exit session&quot; asks for confirmation.</strong></li>
-<li><strong>The question-writer skill</strong> now offers every question format (defaulting to all of them) and sets up how results reach you.</li>
-</ul>
-<p><strong>October 2026 (update)</strong></p>
-<ul>
-<li><strong>Subject-neutral wording.</strong> Everything the game says itself now fits any field: Chance tiles instead of &quot;Lab Mishaps&quot;, <strong>Buy</strong> instead of &quot;Publish&quot;, <strong>Upgrades</strong> instead of &quot;Lab manager&quot;, a <strong>Rescue Quiz</strong> instead of an &quot;Emergency Grant&quot;, and so on. Your own themes, questions and chance-card text are shown exactly as you write them, so a science course can still have lab-themed events.</li>
-<li>If your file has no <code>mishap</code> rows, the built-in chance cards are now general study-life events with learning tips.</li>
-</ul>
-<p><strong>October 2026</strong></p>
-<ul>
-<li><strong>Works in dark mode.</strong> Questions used to be invisible when a browser was set to dark mode. The game now follows each device’s light or dark setting, and both are readable.</li>
-<li><strong>A new look:</strong> a redesigned board with coloured theme bands, animated dice, team symbols (●▲■◆) so teams are not told apart by colour alone, and clearer answer feedback.</li>
-<li><strong>New ways to win:</strong> last team standing, or the highest net worth when time runs out. An optional session timer is set on the setup screen.</li>
-<li><strong>Bankruptcy has consequences:</strong> each team gets one Rescue Quiz. Fail it, or go bankrupt again, and the team is eliminated.</li>
-<li><strong>New question formats:</strong> select-all-that-apply, numeric (with tolerance), ordering and short answer, alongside multiple choice and true/false.</li>
-<li><strong>Answer options are shuffled</strong> every time a question appears, and wrong answers now show the correct one.</li>
-<li><strong>File checker:</strong> when a question file is loaded, the game lists any problems before you start.</li>
-<li><strong>Images are optional</strong> and missing ones are simply hidden.</li>
-<li><strong>Chaos challenges and rescue quizzes use your own questions</strong> (previously they used built-in bioinformatics questions).</li>
-<li><strong>Chance cards (<code>mishap</code> rows) pay or cost the amount written on the card</strong>, for example <em>(-$100)</em>.</li>
-<li><strong>Richer CSV export:</strong> one row per answered question, with the response, the correct answer and the final standings.</li>
-<li><strong>Question-writer for Claude:</strong> a skill that interviews you and writes a complete, validated question file.</li>
-<li><strong>A second example game:</strong> Intro Statistics, to show the engine outside biology.</li>
-<li><strong>Privacy:</strong> anonymous usage analytics load only if a visitor opts in.</li>
-</ul>
-<p>The March 2026 edition of this guide is <a href="https://hghezzi.github.io/Learn-Around-the-Board/archive/SAB_Instructor_Guide_2026-03.pdf" target="_blank" rel="noopener">archived as a PDF</a>.</p>
+<p><strong>Before 1.0 (2026)</strong></p>
+<p>The game grew out of review sessions for a microbiology course at UBC, then gained a solo mode and a bot to play against, online play from students&#39; own devices (still in beta), the Google Sheet and email ways to collect results, password-protected question files, offline install, autosave, the question-writer skill and the file checks. The <a href="https://github.com/hghezzi/Learn-Around-the-Board/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> has the details.</p>
 
   </article>
 </main>

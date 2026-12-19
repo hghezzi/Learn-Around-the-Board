@@ -838,6 +838,11 @@ def validate(headers, rows, image_dir=None):
         most, n = max(positions.items(), key=lambda kv: kv[1])
         if n / total > 0.4:
             warnings.append(f"{n} of {total} multiple-choice answers are option {most}; spread correct answers across positions.")
+    # When the file has problems, a missing column is often the cause: show it with them.
+    if errors and other:
+        msg = f"Missing column(s): {', '.join(other)}. Column names are case-sensitive."
+        warnings.remove(msg)
+        errors.insert(0, msg)
     return {"errors": errors, "warnings": warnings, "games": games, "stats": stats, "delivery": describe_delivery(rows)}
 
 
