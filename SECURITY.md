@@ -1,6 +1,6 @@
 # Security policy
 
-Learn Around the Board is a static web app with no server and no accounts. It runs in the browser from GitHub Pages. Its security mostly comes down to three things: handling question files and share links safely, keeping student data on the students' computers, and the optional Google Apps Script results collector.
+Learn Around the Board is a static web app with no server and no accounts. It runs in the browser from GitHub Pages.
 
 ## Reporting a vulnerability
 
@@ -14,12 +14,13 @@ The live site (https://hghezzi.github.io/Learn-Around-the-Board/), the latest re
 
 ## Verifying the question-writer download
 
-Download the skill only from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases). Each release lists SHA-256 checksums in `SHA256SUMS.txt`, and its files carry a build attestation:
+Download the skill only from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases). Each release lists SHA-256 checksums in `SHA256SUMS.txt`. To check a download, put it next to that file and run:
 
-```
-sha256sum -c SHA256SUMS.txt
-gh attestation verify lab-question-writer.zip -R hghezzi/Learn-Around-the-Board
-```
+- Linux: `sha256sum -c --ignore-missing SHA256SUMS.txt`
+- macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS.txt`
+- Windows (PowerShell): `Get-FileHash lab-question-writer.zip` and compare with the file.
+
+If you use the GitHub command line, you can also confirm where the zip was built: `gh attestation verify lab-question-writer.zip -R hghezzi/Learn-Around-the-Board`.
 
 The skill's two scripts use only the Python standard library and make no network calls. Treat any copy that installs packages or downloads code as tampered with.
 
@@ -34,7 +35,8 @@ The skill's two scripts use only the Python standard library and make no network
 
 ## Known limits (by design)
 
-- **`.lock` files hide the answer key from casual viewing only.** They use PBKDF2-SHA256 (600,000 rounds) and AES-256-GCM, but every student who has the class password can decrypt the file, and the game reveals each answer after it is played. Older `.lock` files (made before October 2026) use CryptoJS's weaker key derivation. Re-encrypting them with the current encryptor makes password guessing much slower.
+- **`.lock` files hide the answer key from casual viewing only.** Anyone with the class password can open the file, and the game shows each answer after it is played.
+- The current `.lock` format uses PBKDF2-SHA256 (600,000 rounds) and AES-256-GCM. Files made before October 2026 use a weaker key derivation; re-encrypt them with the current encryptor.
 - **Anyone with a collector URL can send data to that Sheet.** The URL is in the question file. The collector accepts only well-formed game submissions within size and rate limits, and only the Sheet's owner can read the Sheet.
 - **A question file is trusted content from the instructor.** Its `results_url` decides where "Send results" posts, so students should only open game links from their instructor.
 - GitHub Pages can't send security headers, so the Content-Security-Policy is a `<meta>` tag. Clickjacking protection (`frame-ancestors`) isn't available this way.

@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 const SKILL = ".claude/skills/lab-question-writer";
 const GEM_INSTRUCTIONS = "guide/gem-instructions.md";
 const OUT_DIR = process.argv[2] || "release";
+// evals/ holds test prompts for developing the skill; users don't need them.
 const SKIP = new Set(["__pycache__", ".DS_Store", "evals"]);
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
@@ -47,13 +48,13 @@ function zip(entries) {
     const crc = crc32(data);
     const head = Buffer.alloc(30);
     head.writeUInt32LE(0x04034b50, 0); head.writeUInt16LE(20, 4); head.writeUInt16LE(0x0800, 6);
-    head.writeUInt16LE(8, 8); head.writeUInt32LE(0, 10);
+    head.writeUInt16LE(8, 8); head.writeUInt16LE(0, 10); head.writeUInt16LE(0x21, 12); // fixed date, 1980-01-01, so builds are reproducible
     head.writeUInt32LE(crc, 14); head.writeUInt32LE(comp.length, 18); head.writeUInt32LE(data.length, 22);
     head.writeUInt16LE(name.length, 26); head.writeUInt16LE(0, 28);
     local.push(head, name, comp);
     const cen = Buffer.alloc(46);
     cen.writeUInt32LE(0x02014b50, 0); cen.writeUInt16LE((3 << 8) | 20, 4); cen.writeUInt16LE(20, 6); cen.writeUInt16LE(0x0800, 8);
-    cen.writeUInt16LE(8, 10); cen.writeUInt32LE(0, 12); cen.writeUInt32LE(crc, 16);
+    cen.writeUInt16LE(8, 10); cen.writeUInt16LE(0, 12); cen.writeUInt16LE(0x21, 14); cen.writeUInt32LE(crc, 16);
     cen.writeUInt32LE(comp.length, 20); cen.writeUInt32LE(data.length, 24); cen.writeUInt16LE(name.length, 28);
     cen.writeUInt32LE((0o100644 << 16) >>> 0, 38);
     cen.writeUInt32LE(offset, 42);
@@ -74,6 +75,9 @@ const skillZip = zip(skillFiles.map((f) => ({ name: inFolder("lab-question-write
 
 // The Gem kit: no scripts, since a Gem can't run code.
 const gemFiles = skillFiles.filter((f) => f.includes(`${sep}references${sep}`) || f.includes(`${sep}assets${sep}`));
+const gemNames = gemFiles.map((f) => basename(f));
+const clash = gemNames.find((n, i) => gemNames.indexOf(n) !== i);
+if (clash) throw new Error(`Two Gem kit files are both called ${clash}`);
 const gemZip = zip([
   { name: "lab-question-writer-gem-kit/INSTRUCTIONS.md", data: readFileSync(GEM_INSTRUCTIONS) },
   ...gemFiles.map((f) => ({ name: `lab-question-writer-gem-kit/${basename(f)}`, data: readFileSync(f) })),

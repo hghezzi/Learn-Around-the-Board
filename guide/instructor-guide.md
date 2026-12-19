@@ -1,6 +1,6 @@
 # Instructor Guide to ‘Learn Around the Board’
 
-**By Hans Ghezzi** · *Living edition, last updated October 2026*
+**By Hans Ghezzi** · *Living edition, last updated December 2026*
 
 > This guide lives in the project repository and is rebuilt every time the game changes, so it always matches the version at <https://hghezzi.github.io/Learn-Around-the-Board/>. Read it on the [web](https://hghezzi.github.io/Learn-Around-the-Board/guide/) or as a [PDF](https://hghezzi.github.io/Learn-Around-the-Board/LAB_Instructor_Guide.pdf). For your students, there is a short [Student Guide](student-guide.md) ([web](https://hghezzi.github.io/Learn-Around-the-Board/guide/students.html) · [printable PDF](https://hghezzi.github.io/Learn-Around-the-Board/LAB_Student_Guide.pdf)).
 >
@@ -12,7 +12,7 @@
 
 You can try the game in five minutes and run your first class with your own questions the same week. It is free. You need a browser and, for your own questions, a spreadsheet; you don't need to install anything, create an account, use GitHub or set up a server.
 
-1. **Play the demo (5 minutes).** Open <https://hghezzi.github.io/Learn-Around-the-Board/> and click **Play the demo** (16S rRNA sequencing) or **Try a different subject** (Intro Statistics). Continue to the setup, choose **Solo**, a topic and **Start game →**, then answer the survey and roll a few times. Click **End game** to see the end of a session.
+1. **Play the demo (5 minutes).** Open <https://hghezzi.github.io/Learn-Around-the-Board/> and click **Play the demo** (16S rRNA sequencing) or **Try a different subject** (Intro Statistics). Continue to the setup, choose **Solo**, a topic (then **Confirm selection**) and **Start game →**, then answer the survey and roll a few times. Click **End game** to see the end of a session.
 2. **Make your question file.** Pick one of two routes:
    - **Do it yourself:** save the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv) to your computer (right-click the link, then **Save link as…**) and open it in Google Sheets (**File → Import → Upload**). Keep the header row and replace the rows with your own questions. [Designing the input file](#designing-the-input-file) explains every column.
    - **Let an AI assistant draft it:** the [question-writer skill](#generating-questions-with-an-ai-assistant-optional) interviews you about your course and writes a complete, checked file for you to review.
@@ -27,7 +27,7 @@ You can try the game in five minutes and run your first class with your own ques
 
 Educational practices are constantly evolving, moving away from passive absorption towards active engagement. Growing up in a memorization-heavy system, I experienced firsthand the limitations of rote learning and the powerful impact that active, student-centered strategies can have on both motivation and long-term retention. As instructors, our primary goal is to support such deeper learning, but we should not view this as a strictly rigid or purely serious process.
 
-This is where the potential of playful pedagogy becomes transformative. By integrating game mechanics such as competition, resource management, and immediate feedback into the curriculum, we can create a dynamic environment where students feel safe to fail and eager to try again. The game I developed, Learn Around the Board (LAB; called Science Around the Board until October 2026), leverages these principles to turn reviewing into an engaging learning cycle. This manual will guide you through that transition, showing you how to align the dynamic energy of a board game with the rigorous learning objectives of your course.
+This is where playful pedagogy helps. Game mechanics such as competition, resource management and immediate feedback give students a place where it is safe to fail and worth trying again. I built Learn Around the Board (LAB; called Science Around the Board until October 2026) on these ideas to turn a review session into a game. This guide shows you how to set it up and how to tie it to the learning objectives of your course.
 
 ## Definitions
 
@@ -37,7 +37,7 @@ Playful pedagogy is an instructional approach that integrates the structures and
 
 ### What is Learn Around the Board?
 
-Learn Around the Board is a customizable, web-based, open-source educational platform developed to gamify the learning of complex topics.
+Learn Around the Board is a free, customizable web game for reviewing complex topics.
 
 - **Setup:** instructors provide a question file in tab-separated values (.tsv) format, plus optional images. One to four players share a computer and load the file, or simply open a game link the instructor shares.
 - **Pre-game survey:** before starting, each player completes a short pre-assessment.
@@ -51,7 +51,7 @@ Learn Around the Board is a customizable, web-based, open-source educational pla
 
 The game leverages key pedagogical frameworks, such as the BOPPPS model of lesson design, along with active learning techniques and frequent low-stakes assessments to incentivize and scaffold learning. Instructors should include explanations with each question to provide frequent learning opportunities.
 
-While originally designed for a 4th-year undergraduate research course in Microbiology, the modular nature of the game engine works seamlessly with absolutely any topic, as the content is determined by the input file. Its versatility is limitless: I have used the exact same engine to run advanced genomics workshops and to host a RuPaul’s Drag Race trivia night with my wife! The built-in *Intro Statistics* example shows the same engine with a completely different subject.
+While originally designed for a 4th-year undergraduate research course in Microbiology, the game works with any topic, because all the content comes from the question file. I have used the exact same engine to run advanced genomics workshops and to host a RuPaul’s Drag Race trivia night with my wife! The built-in *Intro Statistics* example shows the same engine with a completely different subject.
 
 ## Why use ‘Learn Around the Board’?
 
@@ -65,7 +65,7 @@ Learn Around the Board is best suited as a replacement for review sessions, with
 
 Every session wraps the game in measurement, so you learn something about your class each time:
 
-1. **Pre-game survey (baseline).** Each player rates its confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions from your `survey` rows. Players sharing a computer get different questions as far as your pool allows, so give 20 or more for 3–4 players.
+1. **Pre-game survey (baseline).** Each player rates their confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions from your `survey` rows. Players sharing a computer get different questions as far as your pool allows, so give 20 or more for 3–4 players.
 2. **Gameplay (the intervention).** Dozens of low-stakes questions, each followed straight away by your explanation. Getting a question wrong costs only in-game money, so mistakes are cheap and memorable.
 3. **Post-game survey (growth).** The same sliders and the same 10 questions again. The end screen shows each player’s score before and after.
 4. **Results file (the record).** Every answer, transaction and survey response, ready for a spreadsheet. See [What the results contain](#what-the-results-contain).
@@ -80,7 +80,7 @@ Comparing confidence with survey scores also shows calibration: a player who rat
 | Milestone exams | Apply, analyze | Six harder questions in a row on one theme, with little room for error |
 | Image questions | Apply | Interpreting a plot, a gel or a code snippet rather than recalling a fact |
 | Upgrades | Analyze (the strategy) | Deciding whether to invest or keep cash means weighing risk |
-| Chaos challenges | Evaluate (metacognition) | A player must judge whether it knows a rival’s topic well enough to bet on it |
+| Chaos challenges | Evaluate (metacognition) | A player must judge whether they know a rival’s topic well enough to bet on it |
 
 ## Important links
 
@@ -99,13 +99,9 @@ Comparing confidence with survey scores also shows calibration: a player who rat
 
 ## How to use ‘Learn Around the Board’
 
-### Choosing a topic
-
-This is probably the most straightforward portion of the guide. While Learn Around the Board was designed for a microbiology course, instructors can use the game engine for absolutely any topic. Pick a subject that is suitable for your course and that aligns with your specific learning outcomes.
-
 ### Designing the input file
 
-Learn Around the Board requires students to load a file with all questions (required) and any images that the questions reference (optional). The input file must be in Tab-Separated Values (TSV) format, which I recommend creating with Google Sheets, then exporting as `.tsv` (**File → Download → Tab-separated values**). In Excel, use **File → Save As → Text (Tab delimited) (.txt)**; the game accepts `.txt` files too, but check that accented letters and symbols such as β survived. The quickest start is to import the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv) into a Sheet and replace its rows. Column names are case-sensitive:
+Learn Around the Board requires students to load a file with all questions (required) and any images that the questions reference (optional). The input file must be in Tab-Separated Values (TSV) format, which I recommend creating with Google Sheets, then exporting as `.tsv` (**File → Download → Tab-separated values**). In Excel, use **File → Save As → Text (Tab delimited) (.txt)**; the game accepts `.txt` files too, but accented letters and symbols such as β are often lost, so Google Sheets is the safer choice. The quickest start is to import the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv) into a Sheet and replace its rows. Column names are case-sensitive:
 
 | Column | Required? | Description | Example |
 | :--- | :--- | :--- | :--- |
@@ -124,14 +120,14 @@ Learn Around the Board requires students to load a file with all questions (requ
 | `answer` | For numeric/short answer | The number, or accepted answers separated by `\|` | `1500`, `beta\|beta diversity` |
 | `tolerance` | No | Allowed error for numeric answers | `0.5` or `5%` |
 
-While the table above provides a quick reference, understanding how these columns interact is the key to mastering Learn Around the Board. The game engine reads your TSV file and dynamically constructs the board, the menus and the pre- and post-game surveys based entirely on the text you provide. For example files, see the [16S demo file](https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv), which includes questions with images, or the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv), which uses every question format in a non-biology subject. The [complete format reference](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md) covers every rule in detail.
+While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and dynamically constructs the board, the menus and the pre- and post-game surveys based entirely on the text you provide. For example files, see the [16S demo file](https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv), which includes questions with images, or the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv), which uses every question format in a non-biology subject. The [complete format reference](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md) covers every rule in detail.
 
 #### Board hierarchy and organization
 
 These columns act as the blueprint for your game. They tell the engine where to place questions and how to organize the main menu.
 
-- **bigTopic and module:** these define where your game lives in the setup menu. For example, if your bigTopic is "Microbiology" and your module is "16S Sequencing", students will select those options to start.
-  - *Pro-tip:* you can use comma-separated lists here. If a question applies to several modules (e.g. "16S Sequencing, Whole Genome Sequencing"), the engine pulls it into both games automatically. A blank cell means "use in every game".
+- **bigTopic and module:** these define where your game lives in the setup menu. For example, if your bigTopic is "Statistics" and your module is "Inference", students will select those options to start.
+  - *Pro-tip:* you can use comma-separated lists here. If a question applies to several modules (e.g. "Inference, Regression"), the engine pulls it into both games automatically. A blank cell means "use in every game".
 - **theme (the 4 sides):** the engine uses the first four unique themes it finds (in `property` and `milestone` rows) to build the four sides of the board. Think of a theme as a major chapter of your module. Put your rows in theme order, because the order sets the board layout.
 - **subtheme (the property groups):** within each side, the engine creates two property groups of three tiles each, based on the first two subthemes of that theme. These are the specific topics students will buy and defend (e.g. "DNA Extraction" and "Library Prep"). Tiles in the first group cost $100 and tiles in the second cost $160.
 
@@ -144,7 +140,7 @@ Each side of the 36-tile board therefore holds a corner milestone, three tiles o
   - **milestone:** harder, comprehensive questions used for the corner exams. Students must answer 5 out of 6 correctly to capture a milestone, so provide at least 6, and ideally 8–10, per theme.
   - **core:** questions for the four core tiles (the first `core` row’s subtheme names them, e.g. “UNIX” or “Statistics”), shared across the board.
   - **mishap:** the wildcards, random events drawn when a player lands on a Wildcard tile. Write the event text in the `question` column, including the amount, e.g. *"Someone left the freezer open! (-$100)"* or *"Scholarship awarded! (+$150)"*. The game charges or pays exactly that amount (without an amount: +$50 if the text contains a +, otherwise −$100). Put a fun fact or practical lesson in the `explanation` column. Theme them to your subject: a history course might use *"Archive flooded! (-$100)"*. Without `mishap` rows, the game uses general built-in cards with study tips.
-  - **survey / confidence:** these rows bypass the board and form the pre-game and post-game assessments. Ten `survey` questions are drawn at random for each player, and the same ones are asked again after the game. `confidence` rows are statements (e.g. *"I can explain how DADA2 denoises reads"*) shown as 0–10 sliders, the same for every player.
+  - **survey / confidence:** these rows bypass the board and form the pre-game and post-game assessments. Ten `survey` questions are drawn at random for each player, and the same ones are asked again, in a new order, after the game. `confidence` rows are statements (e.g. *"I can explain what a p-value means"*) shown as 0–10 sliders, the same for every player.
   - **config:** optional settings, not questions (see [Config rows](#config-rows-optional-settings) below).
 
 **How many questions?** The game only refuses a file with fewer than 4 themes, or a theme with no property or no milestone questions. Everything else is a recommendation: smaller pools load and play, they just repeat sooner.
@@ -199,7 +195,7 @@ This is the actual material your students will interact with during play.
 
 #### Spreadsheet pitfalls
 
-- **Cells that start with `=`, `+` or `-`** (for example a command-line flag such as `--p-sampling-depth`) are turned into formulas by Google Sheets and Excel, and export as `#NAME?`. Type an apostrophe first (`'--p-sampling-depth`), or wrap the text in backticks, then check the exported file.
+- **Cells that start with `=`, `+` or `-`** (for example a command-line flag such as `--verbose`) are turned into formulas by Google Sheets and Excel, and export as `#NAME?`. Type an apostrophe first (`'--verbose`), or wrap the text in backticks, then check the exported file.
 - **No line breaks or tabs inside a cell.** The file is split on tabs and line breaks, so either one breaks the row.
 - **Keep `type` values lowercase** (`survey`, not `Survey`): survey and confidence rows are matched exactly.
 - Lines that start with `#` are ignored, so you can leave notes to yourself in the file.
@@ -222,7 +218,7 @@ When a file is loaded, the game checks it and lists any problems before the sess
 - **Red items** will break the game or make a question impossible to answer correctly. Examples: fewer than 4 themes, a `correctIndex` that doesn’t point to an option, or a theme with no milestone questions.
 - **Yellow notes** (click to expand) are suggestions. Examples: too few survey questions, wildcards without an amount, or ignored rows.
 - **Answer cues** are yellow notes about question quality. Test-wise students pick the longest or most detailed option, avoid options with "always" or "never", and pick the option that repeats the question's words. The checker measures how well each of these blind strategies would score on your file. For four options, chance is 25%; if "pick the longest option" would score, say, 60%, students can win without knowing the content. Fix it by making the wrong options as long and as detailed as the right one (real misconceptions, not padding), or by moving the extra detail from the correct option into the explanation.
-- **Spreadsheet errors** such as `#NAME?` or `#ERROR!` are red items. Excel and Google Sheets turn text starting with `-`, `+`, `=` or `@` (for example `--p-sampling-depth`) into a formula, so the checker also warns about such cells before a spreadsheet damages them. Wrap commands in backticks. A cell starting with an apostrophe may lose it in a spreadsheet; use double quotes for quoted speech.
+- **Spreadsheet errors** such as `#NAME?` or `#ERROR!` are red items. The checker also warns about cells a spreadsheet would turn into formulas (see [Spreadsheet pitfalls](#spreadsheet-pitfalls)) and about cells starting with an apostrophe, which a spreadsheet may drop.
 - **Several games in one file:** the answer-cue figures are given for each game (topic and module) as well as for the whole file, and the milestone exams get their own length check.
 - **Other checks:** select-all questions that almost always have the same number of correct options, short answers that the typo rule would confuse with another term, and a results link that is a Google Form, Sheet or test (`/dev`) link instead of the collector's Web app URL (a red item).
 - **Results are sent to:** the last line of the check says exactly where results will go (the collector, an email address, or nowhere) and whether names are required. Read it before sharing the file.
@@ -248,7 +244,7 @@ Download it only from the project's [Releases page](https://github.com/hghezzi/L
 
 - **Claude (claude.ai or the desktop app):** download [`lab-question-writer.zip`](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer.zip), turn on code execution in Claude's settings, and upload the zip under Customize → Skills. Start a new chat to use it.
 - **Claude Code:** type `/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0`, then `/plugin install lab-question-writer@lab`. The `#v1.0.0` pins a release that can't change; to move to a newer one, add the marketplace again with the new version number.
-- **ChatGPT:** upload the same zip under Skills, if your plan has them. Otherwise, make a custom GPT: paste `SKILL.md` into its instructions, upload the other files as knowledge, and turn on code interpreter.
+- **ChatGPT:** upload the same zip under Skills (check that your plan includes Skills). Otherwise, make a custom GPT: paste `SKILL.md` into its instructions, upload the other files as knowledge, and turn on code interpreter.
 - **OpenAI Codex or the Gemini command line:** unzip it into `~/.codex/skills/` or `~/.gemini/skills/`.
 - **Gemini app:** Gems can't run the checking scripts, so use [`lab-question-writer-gem-kit.zip`](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer-gem-kit.zip): paste `INSTRUCTIONS.md` into a new Gem and upload the other files as its knowledge. The Gem writes the file; the game checks it when you load it.
 
@@ -267,11 +263,11 @@ The skill follows your materials: it writes to your course's notation, terms and
 - **Copyright and exams:** it writes original questions rather than copying a publisher's test bank, and won't put upcoming exam questions in a game that shows every answer.
 - **Clinical and sensitive topics:** it asks you to check doses against your institution's references and follows safe-messaging practice for topics such as suicide.
 
-I tested these rules with simulated instructors across eleven very different requests (with materials and without, in Spanish, editing an existing file, impossible requests, a roster pasted by mistake, hidden instructions in notes), with independent reviewers checking safety, teaching quality, fidelity to the materials and fit with the game.
+I tested these rules on a range of practice requests, including a class list pasted by mistake and notes with hidden instructions.
 
 #### Optional: encrypting your questions file
 
-Since the question file you distribute to students also contains the answers, I created an [encryptor tool](https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html). Type a class password, choose your `.tsv` file and click **Download .lock File**; the encryption happens in your browser and the file is never uploaded. Share the `.lock` file together with the password; when students open it, the game asks for the class password. Check the plain `.tsv` before encrypting it, and keep it: a `.lock` file can't be opened without its password. Encryption keeps casual eyes off the answer key; it is not meant as strong security, since every student knows the password.
+Since the question file you distribute to students also contains the answers, I created an [encryptor tool](https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html). Type a class password, choose your `.tsv` file and click **Download .lock file**; the encryption happens in your browser and the file is never uploaded. Share the `.lock` file together with the password; when students open it, the game asks for the class password. Check the plain `.tsv` before encrypting it, and keep it: a `.lock` file can't be opened without its password. Encryption keeps casual eyes off the answer key; it is not meant as strong security, since every student knows the password.
 
 ### Sharing the game with students
 
@@ -303,7 +299,7 @@ Once the file is loaded and the game begins, Learn Around the Board operates on 
 Players compete to achieve one of two victory conditions:
 
 1. **Last player standing:** be the last player that has not been eliminated by bankruptcy.
-2. **Highest net worth:** when the session timer runs out, or when you ask players to click **End game**, the player with the highest net worth (cash plus what it paid for the properties and upgrades it still owns) wins.
+2. **Highest net worth:** when the session timer runs out, or when you ask players to click **End game**, the player with the highest net worth (cash plus what they paid for the properties and upgrades they still own) wins.
 
 Milestones don't win the game on their own. They earn Chaos Tokens and add to a player’s net worth, so mastery still pays off.
 
@@ -314,7 +310,7 @@ At each computer, one student loads the question file, or opens your game link, 
 - **How many players?** *Solo* or 2, 3 or 4 players sharing the computer (each player can be one student or a small group);
 - **Session length:** *No timer*, or 30, 45, 60 or 90 minutes;
 - **Where do players play?** *On this computer* (players take turns at one screen), or *On their own devices (beta)*: see [Online play (beta)](#online-play-beta);
-- **Choose a topic**, then the module under **Select module**.
+- **Choose a topic**, then the module under **Select module**, and click **Confirm selection**.
 
 ![Game setup: number of players, session length and topic](images/04-setup.png)
 
@@ -332,7 +328,7 @@ Online, every player can play from their own computer, tablet or phone, in the s
 
 1. Load your question file as usual and continue to the setup. Choose the number of players, then **Where do players play? → On their own devices (beta)**, a topic, and **Open the online room →**.
 2. The lobby shows a **room code** (for example *V7B-5NB*) and a **join link**. Put the code on the projector or post the link in your course chat.
-3. Players open the game, choose **Join an online game** on the start page and type the code (or open the link), then pick their player (*Play as Red Player*, …). A group can share one device, and a player can also play on the host computer: click **Play on this computer** next to it.
+3. Players open the game, choose **Join an online game** on the start page and type the code (or open the link), then click **Play as this player** next to their player. A group can share one device, and a player can also play on the host computer: click **Play on this computer** next to it.
 4. When every player has a device (or "On this computer"), click **Start the game →**.
 
 ![The host's lobby: the room code, the join link and who plays which player](images/11-online-lobby.png)
@@ -383,7 +379,7 @@ The heart of the game lies in what happens when a player lands on a tile.
   - *Incorrect answer:* the player pays full rent.
 - **Milestones (corner exams):** capturing a corner requires more than money; it requires mastery. A player needs $500 to attempt the exam and must answer 5 out of 6 questions on that side’s theme; a second mistake ends the exam. A player that passes pays $500, captures the corner and earns a Chaos Token; a player that fails pays nothing. Landing on a rival’s milestone means a $250 fee, or an expert challenge (the same 6-question exam) that halves it.
 - **Core tiles:** tiles with questions from your `core` rows. They are bought ($200) and defended like properties, with a rent of $50 for each core tile the owner holds ($50 with one, $100 with two, up to $200 with all four).
-- **Wildcard tiles:** draw a random card from your `mishap` rows that pays or costs the amount written on it (e.g. "Scholarship awarded! +$200" or "Contamination! -$100"), with a fun fact.
+- **Wildcard tiles:** draw a random card from your `mishap` rows that pays or costs the amount written on it (e.g. "Scholarship awarded! +$200" or "Laptop battery died! -$100"), with a fun fact.
 
 ![A question. Options are shuffled each time; other formats show checkboxes, a number box, a text box or a list to reorder](images/07-question.png)
 
@@ -393,7 +389,7 @@ The heart of the game lies in what happens when a player lands on a tile.
 
 To keep engagement high in the later stages of the session, the engine includes two advanced mechanics. Players use both from the buttons in the centre of the board during their turn, before rolling.
 
-- **Upgrades:** if a player owns all the tiles in a subtheme (e.g. all three "Denoising & QC" tiles), they can use the **Upgrades** button to upgrade those tiles evenly, up to four stars. This drastically increases the rent charged to rivals who land there.
+- **Upgrades:** if a player owns all the tiles in a subtheme (e.g. all three "Hypothesis tests" tiles), they can use the **Upgrades** button to upgrade those tiles evenly, up to four stars. This drastically increases the rent charged to rivals who land there.
 - **Chaos Tokens:** capturing a milestone awards a Chaos Token. A token can be spent on a Chaos Challenge (the **Chaos tokens** button) against a rival’s property: answer a question from that property’s own subtheme correctly to take it for half its price (paid to its owner), or pay a small fine. Either way the token is used up and the player’s turn ends without a roll. A complete set (all three tiles of a subtheme, upgraded or not) is protected and can’t be challenged, and the Challenge button stays off until the player can afford the price. Once all four milestones have been captured, Chaos Tokens can be bought for $500.
 
 ### Bankruptcy and the Rescue Quiz
@@ -428,7 +424,7 @@ On the setup screen, a solo player can choose **Play against the bot** instead o
 
 | | Amount |
 | :--- | :--- |
-| Starting cash (each player) | $2,500 solo · $2,000 with 2 players · $1,500 with 3 · $1,250 with 4. Fewer players get more turns each and need more cash; these amounts, chosen with a simulation of 3,000 games per setting, keep the pressure on cash similar for 2–4 players |
+| Starting cash (each player) | $2,500 solo · $2,000 with 2 players · $1,500 with 3 · $1,250 with 4. Fewer players get more turns each and need more cash; these amounts were tuned by simulation so cash feels equally tight with 2–4 players |
 | Lap bonus (passing START) | +$200 |
 | Tile prices | $100 (first subtheme of a side) · $160 (second subtheme) · $200 (core) · $500 (milestone) |
 | Wrong answer when trying to buy | −$20 |
@@ -518,9 +514,9 @@ Designing a successful Learn Around the Board session requires intentionality, e
 
 Before writing a single question, start with your Learning Outcomes. What exactly should students be able to do by the end of this session? Once your LOs are clearly defined, map them directly to the game’s mechanics:
 
-- **Foundational knowledge (properties):** use standard property tiles to test basic recall and terminology. If an LO is "Define the function of 16S rRNA", it belongs on a property tile.
+- **Foundational knowledge (properties):** use standard property tiles to test basic recall and terminology. If an LO is "Define a confidence interval", it belongs on a property tile.
 - **Synthesis and application (milestones):** the four corner milestones represent mastery. Reserve your highest-order thinking questions for these exams. If an LO is "Analyze a pipeline output to troubleshoot denoising errors", that scenario is better suited to a milestone quiz. Ordering questions (put the steps of a workflow in order) work especially well here.
-- **Practical realities (wildcards):** use your `mishap` rows to teach practical realities or common pitfalls that do not fit neatly into a question format (e.g. "You forgot to balance the centrifuge! (-$100)").
+- **Practical realities (wildcards):** use your `mishap` rows to teach practical realities or common pitfalls that do not fit neatly into a question format (e.g. "You forgot to save your work before the deadline! (-$100)").
 
 Learn Around the Board was originally designed for review-style sessions, so it is naturally better suited to “recall”, “understand” or “apply” learning objectives than to “create” levels.
 
@@ -530,7 +526,7 @@ When writing your TSV file, remember that the "incorrect" options are just as im
 
 - **Write plausible distractors:** do not use throwaway joke answers. Every incorrect option should represent a common student misconception. When a student chooses a distractor, it reveals a specific gap in their mental model.
 - **Don't let the answer give itself away:** keep every option the same length, detail and grammar as the correct one. A careful author tends to make the correct answer the longest and most qualified option, and students quickly learn to pick it. Cover the question, read only the options, and ask whether you could guess. The file checker measures this for you.
-- **Leverage the explanation column:** this is your most powerful teaching tool in the game. Do not just write "Incorrect". Use this space to immediately correct the specific misconception tied to the distractors. Immediate, targeted feedback at the exact moment of failure is what transforms this from a quiz into a learning tool.
+- **Use the explanation column:** this is where most of the teaching happens. Do not just write "Incorrect". Correct the specific misconception behind the wrong options. Feedback at the moment a student gets it wrong is what makes the game more than a quiz.
 - **Write separate survey questions:** make the `survey` questions parallel to the board content (same LOs) but not copies of board questions, so the post-game survey measures learning rather than memory of an exact question.
 
 ### Adapting the game to any subject
@@ -553,7 +549,7 @@ To ensure the game serves an academic purpose, I highly recommend structuring yo
 3. **Pre-assessment (10 mins):** have students load the game and complete the mandatory pre-game survey. This establishes a metacognitive baseline for their confidence and current knowledge.
 4. **Participatory learning (45 mins):** this is the gameplay phase. Set the session timer to 45 minutes so the game ends on time by itself. Step back and become the Game Master, and let the competitive tension and "hard fun" drive the engagement. Encourage players to read the explanations out loud.
 5. **Post-assessment (10 mins):** when the timer ends the game, students check the final standings, complete the post-game survey and send or download their results.
-6. **Summary / debrief (8 mins):** do not skip this! Ask the room: "Which side of the board was the hardest to defend?" or "What was the most surprising thing you learned from a mistake?" Harvesting the play into conscious realization is critical.
+6. **Summary / debrief (8 mins):** do not skip this! Ask the room: "Which side of the board was the hardest to defend?" or "What was the most surprising thing you learned from a mistake?" This is where students turn what happened in the game into what they learned.
 
 While this is only an example, you can certainly explore other lesson-design strategies such as the CARD model or 5E lesson planning.
 
@@ -590,11 +586,9 @@ The full terms are in the [LICENSE](https://github.com/hghezzi/Learn-Around-the-
 
 Stepping away from the podium and handing control of the review session over to a board game can feel like a leap of faith. As instructors, we are often trained to deliver content efficiently, and the noisy, debate-filled environment of a gamified workshop is a stark contrast to a quiet lecture hall. However, as you will quickly discover during your first session with Learn Around the Board, that noise is the sound of active, collaborative learning.
 
-By leaning into playful pedagogy, we accomplish much more than simply reviewing material; we fundamentally change the students' relationship with the content. We replace the anxiety of high-stakes testing with the "hard fun" of strategic competition, loss aversion and immediate feedback. The magic circle of the game board creates a space where failure is not only safe, but structurally necessary for growth.
+Playing changes how students feel about the material: the stress of a test gives way to the "hard fun" of competition and quick feedback, and a wrong answer costs a few dollars of game money instead of a grade.
 
-Whether your students are defending the nuances of a microbiome data pipeline, troubleshooting laboratory equipment, or dominating a pop-culture trivia night, the underlying mechanism remains the same: they are engaged, they are thinking critically, and they are harvesting their play into conscious understanding.
-
-Building a great TSV cartridge takes intentional design, and mastering the role of the game master takes practice. But the payoff, watching your students actively conceptualize complex material rather than passively memorizing it, is entirely worth the effort.
+A good question file takes some thought, and running the game gets easier with practice. Seeing students argue about the material instead of memorizing it is worth the effort.
 
 Welcome to the board, and have a great session!
 
@@ -610,4 +604,4 @@ Welcome to the board, and have a great session!
 
 **Before 1.0 (2026)**
 
-The game grew out of my MICB 475 review sessions at UBC, then gained a solo mode and a bot to play against, online play from students' own devices (still in beta), the Google Sheet and email ways to collect results, password-protected question files, offline install, autosave, the question-writer skill and the file checks. It was called Science Around the Board until October 2026. The [changelog](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/CHANGELOG.md) has the details.
+The game grew out of review sessions for a microbiology course at UBC, then gained a solo mode and a bot to play against, online play from students' own devices (still in beta), the Google Sheet and email ways to collect results, password-protected question files, offline install, autosave, the question-writer skill and the file checks. The [changelog](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/CHANGELOG.md) has the details.

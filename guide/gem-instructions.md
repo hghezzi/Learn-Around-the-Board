@@ -23,4 +23,4 @@ Before writing any rows, read the knowledge file `format.md` (the exact columns,
 4. Output the finished file as tab-separated text in one code block, with the header row from `format.md`. No tabs or line breaks inside a cell.
 5. Tell the instructor to save it as a `.tsv` file (or paste it into Google Sheets and download it as TSV), then load it on the game's start page with **Upload**. The game checks the file and lists any problems; fix them with the instructor and give a corrected file.
 
-End with a short summary: the blueprint, the counts per format, facts worth double-checking (by row id), and the next steps from `format.md`.
+End with a short summary: the blueprint, the counts per format, facts worth double-checking (by row id), and the next steps: load the file at the game's start page to check it, play a short solo game, then share it with students (as a `.lock` file if it holds the answers).

@@ -1,6 +1,6 @@
 # How to play Learn Around the Board
 
-**Student Guide** · *last updated October 2026*
+**Student Guide** · *last updated December 2026*
 
 > Learn Around the Board is a board game for reviewing your course. Players roll dice, answer your instructor's questions to buy tiles, charge each other rent and capture corner exams. Every answer is followed by an explanation, so a wrong answer is a chance to learn, not a failure. It takes about five minutes to learn the rules.
 >
@@ -26,7 +26,8 @@ You need:
 3. **Set up the game:**
    1. **How many players?** Choose *Solo* or *2*, *3* or *4 players* sharing this computer. Each player can be one student or a small group.
    2. **Session length.** Pick the time your instructor asks for, or *No timer*.
-   3. **Choose a topic.** Click the topic, pick the module your instructor named under **Select module**, then click **Confirm selection**.
+   3. **Where do players play?** Keep *On this computer* unless your instructor set up an online game.
+   4. **Choose a topic.** Click the topic, pick the module your instructor named under **Select module**, then click **Confirm selection**.
 4. Click **Start game →**.
 5. **Pre-game survey.** Each player answers in turn, and the screen shows whose turn it is (for example *Red Player · player 1 of 2*):
    - rate your confidence on each slider (0 to 10), then click **Continue to Questions**;
@@ -39,7 +40,7 @@ You need:
 In an online game, your host's computer runs the board and you play from your own device.
 
 1. Open the join link from your host, or go to <https://hghezzi.github.io/Learn-Around-the-Board/>, choose **Join an online game**, click **Enter a code** and type the room code from your host's screen.
-2. **Who are you playing as?** Click **Play as …** next to a free player. A group can share one device.
+2. **Who are you playing as?** Click **Play as this player** next to a free player. A group can share one device.
 3. Wait for the host to start. Then answer the **pre-game survey** on your device and click **Send my answers**.
 4. On your turn, roll and answer on your device. On other players' turns you see every move, but you can't press anything.
 5. At the end, type your names or student IDs and click **Send names to the host**. Your host hands in the results.
@@ -132,7 +133,7 @@ If your cash drops below $0, the game helps you recover:
 **This part counts: your instructor needs your results file.**
 
 1. When the timer ends, or when your instructor says so, click **End game** (top right), then **Yes, end the game**. The **Final Standings** show the winner. Then click **Continue to post-survey**.
-   - Don't click **Exit session** unless you really want to quit, because it throws away this game and its results. Both buttons ask first: answer **No** to carry on playing.
+   - Don't click **Exit session** unless you really want to quit, because it throws away this game and its results. Both buttons ask first: click **No, keep playing** (or **No, stay in the game**) to carry on.
 2. **Post-game survey:** each player answers the same sliders and questions as before, in a new order. The last player clicks **Finish Surveys**.
 3. On the **Session complete** screen, type the **names or student IDs** of everyone who played as your player. If your instructor requires them, the buttons below stay grey until every player's box is filled.
 4. Hand in your results the way your instructor asked:
