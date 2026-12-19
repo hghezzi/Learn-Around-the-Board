@@ -151,6 +151,5 @@ If you use Learn Around the Board in teaching or research, please cite it as (se
 
 - Schools, universities, charities and public research organizations may use, adapt and host the game, whatever their funding.
 - Credit the original author (Hans Ghezzi) and keep the `LICENSE` file with any copy.
-- **Commercial use** (selling it, hosting it for paying customers, or building it into a paid product or service) **needs a separate license**. Contact Hans Ghezzi through [GitHub](https://github.com/hghezzi).
 - The name "Learn Around the Board" identifies the original project; please use another name for a modified version.
 - Copies obtained before October 2026 remain under CC BY-NC-SA 4.0 alone.
