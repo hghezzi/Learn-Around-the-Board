@@ -94,6 +94,7 @@ for (const scheme of ["light", "dark"]) {
     if (await close.count()) await close.click();
     await page.waitForTimeout(400);
   }
+  await page.waitForTimeout(2000); // let a fading money badge ("−$20") disappear first
   await page.click('button:has-text("End game")');
   await page.getByText("End the game now?").waitFor();
   // Audit once the dialog has faded in: mid-fade colours fail contrast at random.
