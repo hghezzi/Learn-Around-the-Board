@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright does not support newer Ubuntu yet
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +39,7 @@ jobs:
   e2e:
     # Plays the built app end to end (about 5 minutes), then checks consent, links and the CSP.
     needs: check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright does not support newer Ubuntu yet
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
