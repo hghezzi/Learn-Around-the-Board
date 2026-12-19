@@ -188,7 +188,7 @@ function SummaryView({ playerCount, config, topic, module, preRows, postRows, ga
             <Button variant="text" color="inherit" onClick={onReturn}>Back to main menu</Button>
           </Box>
           <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 2 }}>
-            Closing this tab before sending or downloading loses the results.
+            If this tab closes before you send or download, reopen the game on this computer and choose Resume to get back here.
           </Typography>
         </Card>
       </Container>
@@ -220,7 +220,8 @@ function ShareLinkBuilder() {
   const [images, setImages] = useState("");
   const [copied, setCopied] = useState(false);
   const pageUrl = `${window.location.origin}${window.location.pathname}`;
-  const link = deck.trim() ? buildShareLink(pageUrl, deck, images) : "";
+  const deckOk = /^https:/.test(normalizeDeckUrl(deck));
+  const link = deckOk ? buildShareLink(pageUrl, deck, images) : "";
   const copy = async () => {
     try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }
   };
@@ -237,6 +238,7 @@ function ShareLinkBuilder() {
         {isUnpublishedSheet(deck) && <Alert severity="warning" sx={{ mb: 2 }}>This Sheets link isn't published yet: File → Share → Publish to web → Tab-separated values.</Alert>}
         <TextField fullWidth label="Link to your question file" value={deck} onChange={(e) => { setDeck(e.target.value); setCopied(false); }} sx={{ mb: 2 }} />
         <TextField fullWidth label="Link to your image folder (optional)" value={images} onChange={(e) => { setImages(e.target.value); setCopied(false); }} sx={{ mb: 2 }} />
+        {deck.trim() && !deckOk && !isUnpublishedSheet(deck) && <Alert severity="warning" sx={{ mb: 2 }}>Paste a link that starts with https://.</Alert>}
         {link && (
           <>
             <TextField fullWidth label="Game link for students" value={link} slotProps={{ htmlInput: { readOnly: true } }} sx={{ mb: 1 }} />
@@ -294,6 +296,7 @@ function HostApp({ onJoin }) {
   const [moduleModalOpen, setModuleModalOpen] = useState(false);
   const [modules, setModules] = useState([]);
   const [preRows, setPreRows] = useState([]);
+  const [surveyDraft, setSurveyDraft] = useState(null); // a local survey in progress, for Resume
   const [postRows, setPostRows] = useState([]);
   const [gameRows, setGameRows] = useState([]);
   const [playerQuestionSets, setPlayerQuestionSets] = useState([]);
@@ -342,13 +345,13 @@ function HostApp({ onJoin }) {
     saveSnapshot({
       phase, sessionId, allTsvRows, imagesBase, gameMode, selectedModule, playerCount, sessionMinutes, startPlayer,
       botLevel: bot?.level || null,
-      playerQuestionSets, confQ, preRows, postRows, gameRows, game: gameSnapshot,
+      playerQuestionSets, confQ, preRows, postRows, gameRows, game: gameSnapshot, surveyDraft,
       hadImages: Object.keys(localImageMap).length > 0,
       // Online: the room reopens with the same code, and devices get their players back.
       online: online ? { code: online.code, claims, surveyDone } : null,
     });
   }, [phase, sessionId, allTsvRows, imagesBase, gameMode, selectedModule, playerCount, sessionMinutes, startPlayer, bot,
-      playerQuestionSets, confQ, preRows, postRows, gameRows, gameSnapshot, localImageMap, online, claims, surveyDone, resultsDelivered]);
+      playerQuestionSets, confQ, preRows, postRows, gameRows, gameSnapshot, surveyDraft, localImageMap, online, claims, surveyDone, resultsDelivered]);
 
   useEffect(() => {
     const handlePopState = () => window.history.pushState(null, document.title, window.location.href);
@@ -498,7 +501,7 @@ function HostApp({ onJoin }) {
       return;
     }
     setUnlocking(false);
-    if (!text) { setPasswordError("That password didn't work. Passwords are case-sensitive."); return; }
+    if (!text) { setPasswordError("That password didn't work, or the file is damaged. Passwords are case-sensitive."); return; }
     setPendingCipher(null);
     parseAndLoad(text);
   };
@@ -510,6 +513,7 @@ function HostApp({ onJoin }) {
     }
     const url = normalizeDeckUrl(input);
     if (!url) { setLoadingError("That doesn't look like a link to a question file."); return; }
+    if (url.startsWith("http:")) { setLoadingError("The link must start with https://. Most file hosts, including Google Sheets and GitHub, offer one."); return; }
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(String(res.status));
@@ -540,7 +544,7 @@ function HostApp({ onJoin }) {
     if (saved.botLevel) { setSoloMode("bot"); setBotLevel(saved.botLevel); } else setSoloMode("goal");
     setPlayerQuestionSets(saved.playerQuestionSets); setConfQ(saved.confQ);
     setPreRows(saved.preRows); setPostRows(saved.postRows); setGameRows(saved.gameRows);
-    setResumeGame(saved.game || null); setGameSnapshot(saved.game || null);
+    setResumeGame(saved.game || null); setGameSnapshot(saved.game || null); setSurveyDraft(saved.surveyDraft || null);
     setFilesConfirmed(true); setPhase(saved.phase); setResumeOffer(null);
     if (saved.online?.code) {
       setOnline({ code: saved.online.code });
@@ -600,6 +604,7 @@ function HostApp({ onJoin }) {
   // Survey sets are built here (not when the module is confirmed) so they always
   // match the final team count.
   const startGame = () => {
+    setSurveyDraft(null);
     forgetSavedGame(); // a new game replaces any saved one
     setResultsDelivered(false);
     setSessionId(makeSessionId());
@@ -675,7 +680,8 @@ function HostApp({ onJoin }) {
           ) : (
             <Card sx={{ p: { xs: 3, md: 4 }, textAlign: "left" }}>
               <Alert severity="success" sx={{ mb: 2 }}>
-                <strong>Loaded {allTsvRows.length} questions{deckHost ? ` from ${deckHost}` : ""}.</strong> Check the notes below, then continue.
+                <strong>Loaded {allTsvRows.filter((r) => (r.type || "").trim().toLowerCase() !== "config").length} questions{deckHost ? ` from ${deckHost}` : ""}.</strong>
+                {validation && (validation.errors.length || validation.warnings.length) ? " Check the notes below, then continue." : ""}
               </Alert>
               {(config.resultsUrl || config.instructorEmail) && (
                 <Alert severity="info" sx={{ mb: 2 }}>
@@ -870,8 +876,8 @@ function HostApp({ onJoin }) {
     return <SurveyWait phase={surveyPhase} playerCount={playerCount} done={done} holders={claims} devices={room.lobby.devices} onAnswerHere={(i) => setAnswerHere((a) => [...a, i])} />;
   }
 
-  if (phase === "PRE_SURVEY") return <SurveyView key="pre" phase="pre" playerCount={playerCount} playerQuestionSets={playerQuestionSets} confidenceQuestions={confQ} resolveImage={resolveImageSource} onComplete={d => { setPreRows(d.tidyRows); setStartPlayer(bestPreSurveyPlayer(d.tidyRows, playerCount)); setPhase("GAME"); }} />;
+  if (phase === "PRE_SURVEY") return <SurveyView key="pre" phase="pre" playerCount={playerCount} playerQuestionSets={playerQuestionSets} confidenceQuestions={confQ} resolveImage={resolveImageSource} draft={surveyDraft} onProgress={setSurveyDraft} onComplete={d => { setSurveyDraft(null); setPreRows(d.tidyRows); setStartPlayer(bestPreSurveyPlayer(d.tidyRows, playerCount)); setPhase("GAME"); }} />;
   if (phase === "GAME") return <Suspense fallback={<Box role="status" sx={{ p: 6, textAlign: "center" }}><Typography>Setting up the board…</Typography></Box>}><GameScreen boardData={boardData} online={hostOnline} bot={bot} bigTopic={gameMode} module={selectedModule} playerCount={playerCount} startingPlayerIndex={startPlayer} sessionMinutes={sessionMinutes} tsvRows={allTsvRows} imageMap={localImageMap} imageBase={imagesBase} resume={resumeGame} onSnapshot={setGameSnapshot} onEndGame={d => { setGameRows(d); setPlayerQuestionSets((sets) => reshuffleSurveySets(sets)); setPhase("POST_SURVEY"); }} onExit={() => { forgetSavedGame(); closeRoom(); setPhase("SETUP"); setGameMode(null); }} /></Suspense>;
-  if (phase === "POST_SURVEY") return <SurveyView key="post" phase="post" playerCount={playerCount} playerQuestionSets={playerQuestionSets} confidenceQuestions={confQ} resolveImage={resolveImageSource} onComplete={d => { setPostRows(d.tidyRows); setPhase("SUMMARY"); }} />;
+  if (phase === "POST_SURVEY") return <SurveyView key="post" phase="post" playerCount={playerCount} playerQuestionSets={playerQuestionSets} confidenceQuestions={confQ} resolveImage={resolveImageSource} draft={surveyDraft} onProgress={setSurveyDraft} onComplete={d => { setSurveyDraft(null); setPostRows(d.tidyRows); setPhase("SUMMARY"); }} />;
   return <SummaryView playerCount={playerCount} config={config} topic={gameMode} module={selectedModule} preRows={preRows} postRows={postRows} gameRows={gameRows} sessionId={sessionId} remoteMembers={remoteMembers} onDelivered={() => { setResultsDelivered(true); clearSnapshot(); }} onReturn={() => { closeRoom(); setPhase("SETUP"); setGameMode(null); resetFile(); }} />;
 }

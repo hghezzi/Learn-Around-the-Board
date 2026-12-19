@@ -10,7 +10,8 @@ The first public release. The game is free for everyone teaching and learning.
 - The question-writer skill is published with each release, with checksums and a build attestation. It can be used in Claude, ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. The Claude Code plugin installs from a fixed release tag.
 - Online play ignores double taps and presses that arrive after the game has moved on.
 - Results go only to a Google Apps Script results sheet, students see where their results go, and the saved game is deleted once results are sent or downloaded. The results sheet script (version 3) records a game sent twice only once.
-- Large question files keep Resume working, and the game warns when the browser can't save.
+- Large question files keep Resume working, and the game warns when the browser can't save. A refresh during a survey keeps the answers given so far.
+- The file check lists missing columns among the problems when they cause them.
 - The Intro Statistics example has 20 survey questions.
 
 ## Before 1.0 (2026)
