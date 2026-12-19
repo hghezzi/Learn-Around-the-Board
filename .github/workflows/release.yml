@@ -13,7 +13,7 @@ permissions:
 jobs:
   # Tests run on their own, read-only: no installed package can touch the downloads.
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
   # Packaging uses only Node's built-in modules, so nothing is installed here.
   release:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # create the release
       id-token: write # sign the attestation
