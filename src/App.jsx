@@ -658,7 +658,7 @@ function HostApp({ onJoin }) {
           )}
           {!hasData ? (
             <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, textAlign: "left" }}>
-              {choice("🧬", "Play the demo", "16S rRNA sequencing & QIIME 2 (the original course).", { onClick: () => loadFromLink("demo") })}
+              {choice("🧬", "Play the demo", "16S rRNA sequencing & QIIME 2, the microbiology course LAB was built for.", { onClick: () => loadFromLink("demo") })}
               {choice("📊", "Try a different subject", "Intro Statistics example, made with the question-writer skill.", { onClick: () => loadFromLink("stats") })}
               <Card sx={{ p: 2.5, display: "flex", gap: 2, alignItems: "center", bgcolor: "background.paper" }}>
                 <Box aria-hidden sx={{ fontSize: 34, lineHeight: 1 }}>📂</Box>

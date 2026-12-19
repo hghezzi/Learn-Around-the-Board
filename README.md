@@ -30,9 +30,9 @@ The [Instructor Guide](https://hghezzi.github.io/Learn-Around-the-Board/guide/) 
 
 ## Make questions with an AI assistant
 
-The question-writer skill interviews you about your course, proposes a board layout, writes the questions with explanations and checks the file. It works with Claude, and can also be used in ChatGPT, OpenAI Codex and Gemini.
+The question-writer skill interviews you about your course, proposes a board layout, writes the questions with explanations and checks the file. I built and tested it with Claude. It follows the open Agent Skills format, so it should also work in ChatGPT, OpenAI Codex and Gemini, but I haven't tested those.
 
-Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest). Each release lists checksums and carries a GitHub attestation, so you can confirm a download came from this project. In Claude Code: `/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0`, then `/plugin install lab-question-writer@lab`.
+Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest). Each release lists checksums so you can confirm a download came from this project ([how](SECURITY.md#verifying-the-question-writer-download)). In Claude Code: `/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0`, then `/plugin install lab-question-writer@lab`.
 
 Remove student names and grades from anything you share with an AI assistant, and review the questions before class.
 
@@ -51,10 +51,12 @@ npm test         # unit tests
 npm run smoke    # plays the built game end to end (Playwright)
 ```
 
-CI runs lint, the unit tests, both question-file validators, the build, the end-to-end game test and a privacy check; merges to `main` go live once it passes. [CLAUDE.md](CLAUDE.md) describes the code and conventions, and [CONTRIBUTING.md](CONTRIBUTING.md) how to help. Please report security problems privately ([SECURITY.md](SECURITY.md)).
+CI runs lint, the unit tests, both question-file validators, the build, the end-to-end game test and a privacy check; merges to `main` go live once it passes. The question-writer skill's source is in `.claude/skills/`, with a copy for the Claude Code plugin in `plugins/`. [CLAUDE.md](CLAUDE.md) has notes on the code for contributors and coding assistants, and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to help. Please report security problems privately ([SECURITY.md](SECURITY.md)).
+
+Questions or ideas? [Open an issue](https://github.com/hghezzi/Learn-Around-the-Board/issues).
 
 ## License
 
 Free for teaching, learning, research and other noncommercial use. The code is under [PolyForm Noncommercial 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md) and the guides, question files and images under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). Question files you write are yours. Details in [LICENSE](LICENSE).
 
-If you use it in teaching or research, please cite: Ghezzi, H. (2026). *Learn Around the Board* (Version 1.0) [Computer software]. https://github.com/hghezzi/Learn-Around-the-Board
+If you use it in teaching or research, please cite: Ghezzi, H. (2026). *Learn Around the Board* (Version 1.0.0) [Computer software]. https://github.com/hghezzi/Learn-Around-the-Board

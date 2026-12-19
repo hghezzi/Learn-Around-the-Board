@@ -1,6 +1,6 @@
 {
   "name": "lab-question-writer",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "description": "Writes complete, validated question files for Learn Around the Board, the free classroom review game: interviews the instructor, follows their course materials and checks every question.",
   "author": {
     "name": "Hans Ghezzi"

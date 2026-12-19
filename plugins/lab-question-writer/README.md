@@ -1,6 +1,6 @@
 # LAB question-writer (Claude Code plugin)
 
-This plugin writes complete, validated question files for [Learn Around the Board](https://hghezzi.github.io/Learn-Around-the-Board/), a free classroom review game. It interviews you about your course, follows your materials, proposes a board layout for your approval, writes and checks every question, and hands you a file that is ready to load.
+This plugin writes question files for [Learn Around the Board](https://hghezzi.github.io/Learn-Around-the-Board/), a free classroom review game. It asks about your course, drafts a board for you to approve, then writes and checks the questions.
 
 ## Install
 
