@@ -1,0 +1,40 @@
+name: Release
+
+# On a version tag (v1.0.0, ...): build the question-writer downloads, attest
+# where they came from, and publish them as a GitHub Release. Turn on
+# "immutable releases" in the repository settings so published files can't change.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release
+      id-token: write # sign the attestation
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the downloads
+        run: node scripts/package-skill.mjs release
+      - name: Check the bundled scripts run
+        run: |
+          mkdir check && cd check && unzip -q ../release/lab-question-writer.zip
+          python3 -I lab-question-writer/scripts/validate_tsv.py ../public/examples/intro_statistics.tsv
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release/*.zip
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release/lab-question-writer.zip release/lab-question-writer-gem-kit.zip release/SHA256SUMS.txt \
+            --title "Learn Around the Board $TAG" --notes-file <(sed -n "/^## ${TAG#v}/,/^## /p" CHANGELOG.md | sed '$d')

@@ -33,6 +33,8 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - run: npm run build
+      - name: Build the question-writer downloads
+        run: node scripts/package-skill.mjs release
 
   e2e:
     # Plays the built app end to end (about 5 minutes), then checks consent, links and the CSP.

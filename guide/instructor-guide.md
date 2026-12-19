@@ -15,7 +15,7 @@ You can try the game in five minutes and run your first class with your own ques
 1. **Play the demo (5 minutes).** Open <https://hghezzi.github.io/Learn-Around-the-Board/> and click **Play the demo** (16S rRNA sequencing) or **Try a different subject** (Intro Statistics). Continue to the setup, choose **Solo**, a topic and **Start game →**, then answer the survey and roll a few times. Click **End game** to see the end of a session.
 2. **Make your question file.** Pick one of two routes:
    - **Do it yourself:** save the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv) to your computer (right-click the link, then **Save link as…**) and open it in Google Sheets (**File → Import → Upload**). Keep the header row and replace the rows with your own questions. [Designing the input file](#designing-the-input-file) explains every column.
-   - **Let Claude draft it:** the [question-writer skill](#generating-questions-with-claude-optional) interviews you about your course and writes a complete, checked file for you to review.
+   - **Let an AI assistant draft it:** the [question-writer skill](#generating-questions-with-an-ai-assistant-optional) interviews you about your course and writes a complete, checked file for you to review.
 3. **Check it.** Download it as **Tab-separated values (.tsv)** (in Google Sheets: **File → Download**), load it in the game with **Upload** and read the [file check](#checking-your-file). Fix every red item.
 4. **Decide how students get the questions:** a game link to a published Google Sheet, or the file itself, optionally password-protected. See [Sharing the game with students](#sharing-the-game-with-students).
 5. **Decide how results reach you.** By default, students download a results file and submit it on your course page. With one or two extra rows in the file, they can email it to you or send it straight to your own Google Sheet instead. See [Collecting results](#collecting-results).
@@ -65,7 +65,7 @@ Learn Around the Board is best suited as a replacement for review sessions, with
 
 Every session wraps the game in measurement, so you learn something about your class each time:
 
-1. **Pre-game survey (baseline).** Each player rates its confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions drawn at random from your `survey` rows.
+1. **Pre-game survey (baseline).** Each player rates its confidence on your learning objectives (0–10 sliders) and answers 10 knowledge questions from your `survey` rows. Players sharing a computer get different questions as far as your pool allows, so give 20 or more for 3–4 players.
 2. **Gameplay (the intervention).** Dozens of low-stakes questions, each followed straight away by your explanation. Getting a question wrong costs only in-game money, so mistakes are cheap and memorable.
 3. **Post-game survey (growth).** The same sliders and the same 10 questions again. The end screen shows each player’s score before and after.
 4. **Results file (the record).** Every answer, transaction and survey response, ready for a spreadsheet. See [What the results contain](#what-the-results-contain).
@@ -92,7 +92,7 @@ Comparing confidence with survey scores also shows calibration: a player who rat
 | Example files to start from | [Intro Statistics (.tsv)](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv) · [16S demo (.tsv)](https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv) |
 | Complete file format reference | [format.md on GitHub](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md) |
 | Encryption tool | <https://hghezzi.github.io/Learn-Around-the-Board/encryptor.html> |
-| Question-writer skill for Claude | [Download (.zip)](https://hghezzi.github.io/Learn-Around-the-Board/downloads/lab-question-writer.zip) |
+| Question-writer skill for AI assistants | [Download from Releases](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest) |
 | Results collector for Google Sheets | [Apps Script code](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) (see [Collecting results](#collecting-results)) |
 | Privacy notice | <https://hghezzi.github.io/Learn-Around-the-Board/privacy.html> |
 | Source code, questions and bug reports | [GitHub repository](https://github.com/hghezzi/Learn-Around-the-Board) · [Issues](https://github.com/hghezzi/Learn-Around-the-Board/issues) |
@@ -233,27 +233,32 @@ Load your file yourself before class and fix the red items. If you work from the
 
 ![File check after loading the demo file](images/02-file-check.png)
 
-#### Generating questions with Claude (optional)
+#### Generating questions with an AI assistant (optional)
 
-Writing a full question file takes time. The **LAB question-writer** is a skill for Claude (Anthropic’s AI assistant) that does the heavy lifting with you:
+Writing a full question file takes time. The **LAB question-writer** is a skill for an AI assistant that does the heavy lifting with you:
 
 1. It asks about your course, level, learning objectives and session length, and reads any notes or slides you share.
 2. It proposes a board layout (4 themes × 2 subthemes, mapped to your objectives) for your approval.
 3. It writes the questions, with distractors based on common misconceptions and explanations that address them. It can also draw simple figures.
 4. It checks the file with the same rules as the game and hands you a ready-to-load `.tsv`.
 
-To use it:
+I wrote and tested it with Claude. The same skill format also works in ChatGPT, OpenAI Codex and the Gemini command line, following each company's published steps; I haven't tested those myself.
 
-- **In Claude (claude.ai or the desktop app):** download the [skill zip](https://hghezzi.github.io/Learn-Around-the-Board/downloads/lab-question-writer.zip) and add it in Claude’s skills settings (Customize → Skills). When I update the skill, download the zip again and replace the old one.
-- **In Claude Code:** install it as a plugin. Type `/plugin marketplace add hghezzi/Learn-Around-the-Board`, then `/plugin install lab-question-writer@lab`. To get later versions, run `/plugin marketplace update lab` (or turn on auto-update for the marketplace in `/plugin`). If you work in the project repository itself, the skill also loads by itself.
+Download it only from the project's [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest). Each release lists SHA-256 checksums, and the files carry a GitHub attestation you can check with `gh attestation verify lab-question-writer.zip -R hghezzi/Learn-Around-the-Board`.
+
+- **Claude (claude.ai or the desktop app):** download [`lab-question-writer.zip`](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer.zip), turn on code execution in Claude's settings, and upload the zip under Customize → Skills. Start a new chat to use it.
+- **Claude Code:** type `/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0`, then `/plugin install lab-question-writer@lab`. The `#v1.0.0` pins a release that can't change; to move to a newer one, add the marketplace again with the new version number.
+- **ChatGPT:** upload the same zip under Skills, if your plan has them. Otherwise, make a custom GPT: paste `SKILL.md` into its instructions, upload the other files as knowledge, and turn on code interpreter.
+- **OpenAI Codex or the Gemini command line:** unzip it into `~/.codex/skills/` or `~/.gemini/skills/`.
+- **Gemini app:** Gems can't run the checking scripts, so use [`lab-question-writer-gem-kit.zip`](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest/download/lab-question-writer-gem-kit.zip): paste `INSTRUCTIONS.md` into a new Gem and upload the other files as its knowledge. The Gem writes the file; the game checks it when you load it.
 
 Then ask, for example: *"Make a Learn Around the Board game reviewing enzyme kinetics for second-year biochemistry."* Always review generated questions before using them in class; you know what your students were actually taught.
 
-> **Before you share any file with Claude, think about privacy.** The skill runs in your own Claude conversation, so everything you upload or paste (notes, slides, spreadsheets, past results) is read by Claude and handled by Anthropic under your Claude account's terms and privacy settings. Learn Around the Board never receives it. So:
+> **Before you share any file with an AI assistant, think about privacy.** The skill runs in your own conversation, so everything you upload or paste (notes, slides, spreadsheets, past results) is read by the assistant and handled by its company under your account's terms and privacy settings. Learn Around the Board never receives it. So:
 >
-> - **Remove student information first:** names, student numbers, emails, grades, accommodations and any other personal or sensitive data. The skill keeps such data out of the question file and warns you if it finds some, but by then Claude has already read it.
+> - **Remove student information first:** names, student numbers, emails, grades, accommodations and any other personal or sensitive data. The skill keeps such data out of the question file and warns you if it finds some, but by then the assistant has already read it.
 > - **Share only what you're allowed to share:** no live exams, licensed test banks, unpublished research or other confidential material.
-> - **Use your institution's Claude account if it has one** (Claude for Education or Enterprise), and follow its rules on what may be uploaded. On a personal account, check your privacy settings, including whether your chats may be used to improve Claude, before you upload course materials.
+> - **Use your institution's account if it has one**, and follow its rules on what may be uploaded. On a personal account, check your privacy settings, including whether your chats may be used to train the assistant, before you upload course materials.
 
 
 The skill follows your materials: it writes to your course's notation, terms and worked examples, points out errors it finds in your notes before writing, and lists by row which facts go beyond what you gave it so you can check them. It computes every number and runs every code snippet before putting them in a question. It also follows a few ground rules:
@@ -443,7 +448,7 @@ The game ends when only one player is left standing, when the session timer runs
 
 ![Final standings](images/09-standings.png)
 
-Next, every player completes the post-game survey: the same confidence sliders and questions as before the game. The end screen (**Session complete**) then shows each player’s survey scores before and after the game, and students hand in their results.
+Next, every player completes the post-game survey: the same confidence sliders and the same questions as before the game, in a new order. The end screen (**Session complete**) then shows each player’s survey scores before and after the game, and students hand in their results.
 
 ![The results screen when the question file sets a results Sheet and an email address. Without config rows, only Download appears](images/10-summary.png)
 
@@ -595,133 +600,14 @@ Welcome to the board, and have a great session!
 
 ## What’s new
 
-**October 2026 (update 13): steadier online games and a safer results sheet**
+**Version 1.0 (December 2026): the first public release**
 
-- **Online play ignores out-of-turn and repeated presses.** Each device's button now counts only on the screen it belongs to: a double tap on a slow connection runs once, and a press that arrives after the game has moved on is ignored with a "try again" note. A device can no longer, by accident or on purpose, buy during a rent question, skip rent or start the Rescue Quiz early. All devices need the latest version (they're told to reload if not).
-- **Results sheet script, version 3:** a game sent twice is recorded once, a daily row limit protects the Sheet from floods, and the script's own columns (`receivedAt`, `course`…) can't be overwritten by a submission. To update, paste the [new script](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) over the old one and choose **Deploy → Manage deployments → Edit → Version: New version** (the URL stays the same). The old script keeps working.
-- **Big question files resume reliably.** The autosave stores the question file once and only the game's progress after each turn, and a notice appears if the browser can't save (storage full).
+- **Free for everyone teaching and learning.** There are no paid features, accounts or ads.
+- **Fairer surveys for players sharing a computer.** Each player gets a different set of survey questions as far as the file allows, in their own order. After the game, each player answers the same questions again, reshuffled, so the before-and-after comparison still holds.
+- **The question-writer works with more AI assistants.** Besides Claude, it can be used in ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest), where each file has a checksum. See *Generating questions with an AI assistant*.
+- **Safer results.** The game sends results only to a Google Apps Script results sheet, tells students where their results go, and deletes the saved game once results are sent or downloaded. If you set up a results sheet before December, paste the [new collector script](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) and choose **Deploy → Manage deployments → Edit → Version: New version**; it records a game sent twice only once. Your old script keeps working.
+- **Steadier online play.** A double tap or a late press on a device no longer counts twice or out of turn.
 
-**October 2026 (update 12): safer results and shared computers**
+**Before 1.0 (2026)**
 
-- **Results go only to a results Sheet collector.** A `results_url` that isn't a Google Apps Script Web app (`https://script.google.com/macros/s/…/exec`) is now ignored by the game and shown as a red item by the file check. Before, any web address was used, so a question file shared by someone else could send students' names and answers to their own server. The collector links from the setup steps keep working unchanged.
-- **Students see where their results go.** The start page names the course a file sends results for, and says which site a file opened from a link came from. The end screen names the course next to **Send results to instructor**.
-- **Shared computers:** sending or downloading the results deletes the saved copy of the game, so the next student can't resume or see it.
-- **Online play:** room codes and device tokens now use the browser's cryptographic random generator.
-
-**October 2026 (update 11): a new name, Learn Around the Board (LAB)**
-
-- **Science Around the Board is now Learn Around the Board (LAB),** to reflect what it has become: a review game for any subject, not only the sciences. The rules, your question files and your results are unchanged.
-- **New addresses:** the game is at <https://hghezzi.github.io/Learn-Around-the-Board/>, the guides are `LAB_Instructor_Guide.pdf` and `LAB_Student_Guide.pdf`, results files are named `lab_results_….csv`, and the question-writer skill is `lab-question-writer` (plugin: `/plugin marketplace add hghezzi/Learn-Around-the-Board`, then `/plugin install lab-question-writer@lab`).
-- **Old files keep working:** encrypted `.lock` files made before the rename still open, and a results sheet set up with the old collector script keeps receiving results, so you don't need to change it. For a new sheet, use the [new collector](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs).
-
-**October 2026 (update 10): play against the bot, and Enter no longer skips the explanation**
-
-- **Solo players can play against the bot** (Easy, Medium or Hard) instead of chasing a goal. Its turns show its question, answer and explanation; **Skip ahead** speeds them up. Only the student's answers count. See *Playing against the bot*.
-- **Fixed: pressing Enter skipped the explanation.** Pressing Enter to submit a typed answer (numbers and short answers) also pressed the next button, so the explanation vanished at once, and a right answer could even buy the tile without the player choosing. Enter now only submits, and the result's buttons ignore key presses for a moment. Keyboard users press Tab to reach **Continue**.
-- **Results file:** against the bot, a second `GAME_RESULT` row with a new `bot` column (other games are unchanged).
-
-**October 2026 (update 9): license**
-
-- **The code is now under the PolyForm Noncommercial License 1.0.0**, a license written for software. The guides, question files and images stay under CC BY-NC-SA 4.0. Nothing changes for classes: teaching, learning and research use stays free, including for institutions that host their own copy. See *License and reuse*.
-- **Your question files are yours**, whether you write them by hand or with the skill.
-
-**October 2026 (update 8): solo play**
-
-These change how solo games play and score. Games with 2–4 players are unchanged.
-
-- **Your own tiles pay in solo.** Landing on a tile you own asks one of its questions; a right answer collects its rent from the bank, a wrong one costs $20. Until now, a solo player who bought well got fewer and fewer questions, and cash could only go down.
-- **A solo goal:** reach a net-worth goal before time runs out ($5,000 in 60 minutes; see *Playing solo*). The board shows progress towards it, and the end screen shows the goal, the share of correct answers, the milestones and a personal best kept on that computer.
-- **No chaos tokens in solo.**
-- **Results file:** new `OWN_TILE_Q` and `SOLO_GOAL` rows and a `SOLO_RENT` transaction code (the columns are unchanged).
-
-**October 2026 (update 7): question-writer skill and file checker**
-
-- **A safer, more faithful question-writer skill.** It now follows your materials closely (notation, examples, conventions), raises errors it finds in your notes, checks every number and code snippet, and keeps to ground rules on student data, copyright, live exams, hidden instructions in uploaded files and sensitive topics. See *Generating questions with Claude*.
-- **New file checks:** answer cues for each game in a file and for the milestone exams; cells that a spreadsheet would turn into a formula or strip of an apostrophe; select-all questions that always have the same number of correct options; short answers the typo rule could confuse (absorption/adsorption); and a Google Form or Sheet link given instead of the collector's link (now a red item).
-- **"Results are sent to"** is the new last line of the check: it says where results go and whether names are required.
-- **Short answers: Roman numerals count like numbers.** A typo is never forgiven in a Roman numeral, so "Type II error" is no longer accepted for "Type I error" (nor Photosystem I for II).
-- **Numeric answers accept a unit:** "12 kg", "0.5 mL" or "25 °C" counts as the number.
-- **Required names now hold back Download too.** With `ask_names` on (the default when results are sent or emailed), **Send**, **Email** and **Download** stay disabled until every player's names or IDs are typed.
-- **Updated counts table** for 45-, 60- and 90-minute sessions (see *How many questions?*).
-- **Demo file:** nine cells were retyped so they survive a round trip through Excel or Google Sheets. No question or answer changed.
-- **End game and Exit session ask first.** Both now open a yes/no confirmation (**Yes, end the game** / **No, keep playing**, and **Yes, leave** / **No, stay in the game**), so a stray click can't end or throw away a game.
-- **The question-writer skill is now a Claude Code plugin:** `/plugin marketplace add hghezzi/Learn-Around-the-Board`, then `/plugin install lab-question-writer@lab`. The zip for claude.ai is updated too.
-- **A privacy warning before you share materials with Claude:** remove student data and anything confidential first, and check your Claude account's privacy settings (see *Generating questions with Claude*).
-- **The question-writer skill asks about confidence sliders:** whether you want them at all, and which skills they cover (it drafts 4–5 from your learning objectives for you to keep, edit or drop).
-
-**October 2026 (update 6): online play (beta)**
-
-- **Players on their own devices.** On the setup screen, choose *On their own devices (beta)*: the host computer opens a room with a code and a link, players join from any computer, tablet or phone, answer their surveys at the same time and play their turns on their own device. Refreshes reconnect by themselves, and a host refresh resumes the same room. Playing on one computer is unchanged and stays the default. See [Online play (beta)](#online-play-beta).
-- The start page has **Join an online game**, and the privacy notice explains the connection service online play uses.
-
-**October 2026 (update 5)**
-
-- **Starting cash depends on the number of players:** $2,500 solo, $2,000 each with 2 players, $1,500 with 3 and $1,250 with 4. Fewer players get more turns and more tiles each, so they need more cash; I chose the amounts with a simulation of 3,000 games per setting so that 2, 3 and 4 players feel a similar squeeze.
-- **Gentler fees:** landing on a rival's milestone costs $250 again (it was $625), and a core tile's rent now grows with the owner's collection: $50 for each of the 4 core tiles they hold, up to $200.
-- **"Player" everywhere in the game:** the game now says *Red Player*, *Solo Player*, "you pay…" and so on, instead of "team". A group of students can still share one player. The `TEAM_INFO` code in the results file is unchanged.
-
-**October 2026 (update 4): gameplay changes.** These change how the game plays and scores.
-
-- **Unseen questions first, missed ones later.** The game now asks questions nobody has seen before repeating any, and a question answered wrongly comes back about six turns later (spaced retrieval). Exams, chaos challenges and the Rescue Quiz follow the same rule.
-- **A tighter economy.** Teams start with $1,500 (was $2,500) and every rent is 2.5 times higher: property rent is 50% of the price, core rent is $300 and a rival's milestone fee is $625. Debt, liquidation and the Rescue Quiz now happen in real games.
-- **Net worth counts only money spent.** A tile counts at what its owner paid for it, and each upgrade counts once, as it was charged (it used to count once per tile, so a $160 upgrade added $480). Every sale during liquidation returns exactly half of what was paid.
-- **Chaos challenges:** a complete set (all three tiles, upgraded or not) can no longer be challenged; using a token ends the turn, and the token is spent whether or not the steal succeeds; the Challenge button stays off until the team can pay the price.
-- **Fairer short answers.** One typo is now forgiven only in answers of 8 or more characters, never in the first letter or a number, so `alkene` is no longer accepted for `alkane`, nor `methanol` for `ethanol`.
-- **Quick rules.** A new game opens with a short **How to play** pop-up; teams can reopen it from the board, and the start page has a **Quick rules** link.
-- **"Players" instead of "teams" on the setup screen:** choose Solo, 2, 3 or 4 players (each player can still be a small team).
-- **CSV:** survey rows' `selectedIndex` is now the option number in your file (1–4, like `correctIndex`) instead of the shuffled position on screen, and `TRANSACTION` rows have a `timestamp`.
-- **New demo images.** The demo's five figures were redrawn from made-up data so they can be shared freely; the older hosted images are no longer served. If your own question file used those hosted file names, upload the images with **Optional: upload images** or share them with an image-folder link.
-- **Automatic deploys:** every change merged into the project goes live after all checks pass.
-
-**October 2026 (update 3)**
-
-- **Snappier turns.** The pawn moves a little faster and its dialog opens sooner (about half a second saved per roll, about 20 seconds over a 45-minute game). The rules are unchanged.
-- **Stronger `.lock` files.** The encryptor now uses modern browser encryption (PBKDF2 and AES-256-GCM) and asks for a password of at least 8 characters. Your existing `.lock` files still open; re-encrypt them to benefit.
-- **Everyone gets fixes promptly.** An open game checks for a new version regularly. On an empty start page it reloads by itself; during a session it shows a **Reload** notice and never interrupts the game.
-- **Results collector, version 2.** The Google Sheet script now rejects oversized or malformed submissions. If you set it up before, paste in the [new script](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) and create a new version of the deployment (the URL stays the same).
-- **Privacy:** changing your mind about analytics switches it off at once and deletes its cookies.
-- **The file checker now looks for answers that give themselves away.** When the correct option is usually the longest one, students can win without knowing anything. The checker reports how often "always pick the longest option" (or the shortest, or the one that repeats the question's words) would be right, compared with chance, and lists questions whose correct answer is much longer than the others. It also flags "all of the above", absolute words such as "always" or "never" that appear only in wrong options, survey questions that repeat a board question, and spreadsheet errors such as `#NAME?`. See *Checking your file*.
-- **Revised demo and statistics questions.** In the 16S demo, picking the longest option used to be right 69% of the time; it is now 21% (chance is 25%). Several questions were corrected (for example, QIIME 2 commands and flags), two questions whose options a spreadsheet had turned into `#NAME?` were restored, a few questions now use the numeric, ordering, select-all and short-answer formats, and there are six new wildcards.
-- **The question-writer skill** now checks every batch for these cues before building the file.
-
-**October 2026 (documentation)**
-
-- **A Student Guide**, on the web and as a printable PDF, explains the rules and how to hand in results in a few minutes. Share it with your class.
-- **This guide** now starts with a Quick start and adds the scoring numbers at a glance, how many questions to write, spreadsheet pitfalls, ideas for analysing and grading results, and examples for other subjects. It replaces the older separate documentation pages.
-
-**October 2026 (update 2)**
-
-- **Results can go straight to you.** Students type their names or student IDs on the end screen, then click **Send results to instructor** (an optional Google Sheet you set up once), **Email results to instructor**, or **Download results**. See [Collecting results](#collecting-results).
-- **Shareable game links.** Paste a link to your question file, for example a published Google Sheet, and give students one link: the questions load by themselves. See [Sharing the game with students](#sharing-the-game-with-students).
-- **Autosave.** An accidental refresh now offers **Resume your game?** instead of losing the session.
-- **Install as an app and play offline** after the first visit.
-- **Password dialog** for encrypted `.lock` files, with a clear message when the password is wrong.
-- **Wildcard tiles** (formerly "Chance"), a **lap bonus** for passing START and a new board colour. The rules are unchanged.
-- **Demo fixes:** every team now gets its survey questions, whatever order you choose the topic and the number of teams in (teams 3 and 4 used to get none); the demo now includes questions with images; image notices list only images that truly can't be found.
-- **The in-game "Export CSV" button is gone.** It saved only the game log, so students could hand in an incomplete file. The end screen exports everything, now as `lab_results_<topic>_<module>_<date>.csv` with a `TEAM_INFO` row per team.
-- **"Exit session" asks for confirmation.**
-- **The question-writer skill** now offers every question format (defaulting to all of them) and sets up how results reach you.
-
-**October 2026 (update)**
-
-- **Subject-neutral wording.** Everything the game says itself now fits any field: Chance tiles instead of "Lab Mishaps", **Buy** instead of "Publish", **Upgrades** instead of "Lab manager", a **Rescue Quiz** instead of an "Emergency Grant", and so on. Your own themes, questions and chance-card text are shown exactly as you write them, so a science course can still have lab-themed events.
-- If your file has no `mishap` rows, the built-in chance cards are now general study-life events with learning tips.
-
-**October 2026**
-
-- **Works in dark mode.** Questions used to be invisible when a browser was set to dark mode. The game now follows each device’s light or dark setting, and both are readable.
-- **A new look:** a redesigned board with coloured theme bands, animated dice, team symbols (●▲■◆) so teams are not told apart by colour alone, and clearer answer feedback.
-- **New ways to win:** last team standing, or the highest net worth when time runs out. An optional session timer is set on the setup screen.
-- **Bankruptcy has consequences:** each team gets one Rescue Quiz. Fail it, or go bankrupt again, and the team is eliminated.
-- **New question formats:** select-all-that-apply, numeric (with tolerance), ordering and short answer, alongside multiple choice and true/false.
-- **Answer options are shuffled** every time a question appears, and wrong answers now show the correct one.
-- **File checker:** when a question file is loaded, the game lists any problems before you start.
-- **Images are optional** and missing ones are simply hidden.
-- **Chaos challenges and rescue quizzes use your own questions** (previously they used built-in bioinformatics questions).
-- **Chance cards (`mishap` rows) pay or cost the amount written on the card**, for example *(-$100)*.
-- **Richer CSV export:** one row per answered question, with the response, the correct answer and the final standings.
-- **Question-writer for Claude:** a skill that interviews you and writes a complete, validated question file.
-- **A second example game:** Intro Statistics, to show the engine outside biology.
-- **Privacy:** anonymous usage analytics load only if a visitor opts in.
-
-The March 2026 edition of this guide is [archived as a PDF](https://hghezzi.github.io/Learn-Around-the-Board/archive/SAB_Instructor_Guide_2026-03.pdf).
+The game grew out of my MICB 475 review sessions at UBC, then gained a solo mode and a bot to play against, online play from students' own devices (still in beta), the Google Sheet and email ways to collect results, password-protected question files, offline install, autosave, the question-writer skill and the file checks. It was called Science Around the Board until October 2026. The [changelog](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/CHANGELOG.md) has the details.

@@ -13,7 +13,7 @@ Thank you for helping! LAB is used in real classes, so changes need to be carefu
 
 - **Keep it subject-neutral.** In-game words live in `src/labels.js` and must not assume a field (no lab or science vocabulary). Theming comes from the instructor's question file.
 - **Keep it zero-install and private.** No accounts, no server, no tracking without opt-in. Student data stays on the students' computer unless they choose to send it.
-- **Gameplay, scoring and the CSV format are stable.** Open an issue to discuss before changing them; teams compare results across terms.
+- **Gameplay, scoring and the CSV format are stable.** Open an issue to discuss before changing them; instructors compare results across terms.
 - **Use theme tokens for colours**, never hard-coded text or background colours, and check light and dark mode.
 - Keep the pure logic (parser, board builder, rules, validator, `lockFile.js`) free of React, and add tests in `tests/`.
 - When engine assumptions change, update `src/tsvValidator.js` **and** its Python mirror in `.claude/skills/lab-question-writer/scripts/validate_tsv.py`.
@@ -36,7 +36,7 @@ Before opening a pull request for a change that users will see, also run:
 
 ## Pull requests
 
-Keep each pull request focused, describe the classroom effect, and fill in the checklist in the template. CI runs lint, tests, both question-file validators, the build and the smoke test.
+Keep each pull request focused, describe the classroom effect, and fill in the checklist in the template. CI runs lint, tests, both question-file validators, the build, the smoke test and the privacy check.
 
 ## License
 
