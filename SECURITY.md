@@ -10,7 +10,18 @@ You should get a reply within a week. Fixes are deployed to the live site as soo
 
 ## Supported versions
 
-Only the live site (https://hghezzi.github.io/Learn-Around-the-Board/) and the current `main` branch are supported. Instructors who copied the results collector (`public/tools/lab-results-collector.gs`) into their own Sheet should paste in the latest version when an advisory says so.
+The live site (https://hghezzi.github.io/Learn-Around-the-Board/), the latest release and the current `main` branch. Instructors who copied the results collector (`public/tools/lab-results-collector.gs`) into their own Sheet should paste in the latest version when an advisory says so.
+
+## Verifying the question-writer download
+
+Download the skill only from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases). Each release lists SHA-256 checksums in `SHA256SUMS.txt`, and its files carry a build attestation:
+
+```
+sha256sum -c SHA256SUMS.txt
+gh attestation verify lab-question-writer.zip -R hghezzi/Learn-Around-the-Board
+```
+
+The skill's two scripts use only the Python standard library and make no network calls. Treat any copy that installs packages or downloads code as tampered with.
 
 ## What's in scope
 

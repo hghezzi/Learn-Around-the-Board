@@ -15,7 +15,7 @@ These are not acceptable: harassment, insults, discriminatory jokes or language,
 
 This code applies in all project spaces (issues, pull requests, discussions) and when someone represents the project elsewhere. The maintainer may edit or remove contributions, and may temporarily or permanently ban anyone whose behaviour breaks it.
 
-Report concerns privately to the maintainer through GitHub, at the repository's **Security → Report a vulnerability** form (mark it as a conduct report), or by contacting [@hghezzi](https://github.com/hghezzi). Reports are handled confidentially.
+Report concerns privately to the maintainer, [@hghezzi](https://github.com/hghezzi), using the contact details on his GitHub profile. Reports are handled confidentially.
 
 ## Attribution
 
