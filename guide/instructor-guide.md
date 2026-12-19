@@ -120,7 +120,7 @@ Learn Around the Board requires students to load a file with all questions (requ
 | `answer` | For numeric/short answer | The number, or accepted answers separated by `\|` | `1500`, `beta\|beta diversity` |
 | `tolerance` | No | Allowed error for numeric answers | `0.5` or `5%` |
 
-While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and dynamically constructs the board, the menus and the pre- and post-game surveys based entirely on the text you provide. For example files, see the [16S demo file](https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv), which includes questions with images, or the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv), which uses every question format in a non-biology subject. The [complete format reference](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md) covers every rule in detail.
+While the table above provides a quick reference, it helps to know how the columns work together. The game reads your TSV file and builds the board, the menus and the surveys from it. For example files, see the [16S demo file](https://hghezzi.github.io/Learn-Around-the-Board/examples/16S_QIIME2_demo.tsv), which includes questions with images, or the [Intro Statistics example](https://hghezzi.github.io/Learn-Around-the-Board/examples/intro_statistics.tsv), which uses every question format in a non-biology subject. The [complete format reference](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/.claude/skills/lab-question-writer/references/format.md) covers every rule in detail.
 
 #### Board hierarchy and organization
 
@@ -231,7 +231,7 @@ Load your file yourself before class and fix the red items. If you work from the
 
 #### Generating questions with an AI assistant (optional)
 
-Writing a full question file takes time. The **LAB question-writer** is a skill for an AI assistant that does the heavy lifting with you:
+Writing a full question file takes time. The **LAB question-writer** is a skill for an AI assistant that drafts the file with you:
 
 1. It asks about your course, level, learning objectives and session length, and reads any notes or slides you share.
 2. It proposes a board layout (4 themes × 2 subthemes, mapped to your objectives) for your approval.
@@ -598,7 +598,7 @@ Welcome to the board, and have a great session!
 
 - **Free for everyone teaching and learning.** There are no paid features, accounts or ads.
 - **Fairer surveys for players sharing a computer.** Each player gets a different set of survey questions as far as the file allows, in their own order. After the game, each player answers the same questions again, reshuffled, so the before-and-after comparison still holds.
-- **The question-writer works with more AI assistants.** Besides Claude, it can be used in ChatGPT, OpenAI Codex and the Gemini command line, and there is a kit for Gemini Gems. Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest), where each file has a checksum. See *Generating questions with an AI assistant*.
+- **The question-writer works with more AI assistants.** Besides Claude, it should also work in ChatGPT, OpenAI Codex and the Gemini command line (I haven't tested those), and there is a kit for Gemini Gems. Download it from the [Releases page](https://github.com/hghezzi/Learn-Around-the-Board/releases/latest), where each file has a checksum. See *Generating questions with an AI assistant*.
 - **Safer results.** The game sends results only to a Google Apps Script results sheet, tells students where their results go, and deletes the saved game once results are sent or downloaded. If you set up a results sheet before December, paste the [new collector script](https://hghezzi.github.io/Learn-Around-the-Board/tools/lab-results-collector.gs) and choose **Deploy → Manage deployments → Edit → Version: New version**; it records a game sent twice only once. Your old script keeps working.
 - **Steadier online play.** A double tap or a late press on a device no longer counts twice or out of turn.
 - **Smaller fixes.** A refresh during a survey keeps the answers already given; the file check names missing columns with the problems they cause; the bot's wins get no confetti.
