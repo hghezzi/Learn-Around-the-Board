@@ -577,7 +577,6 @@ The game runs entirely in the students’ browsers. There is no account and no g
 Learn Around the Board is free for teaching, learning and research, and that won't change. Universities, colleges, schools and other public or charitable institutions can use it, adapt it and even host their own copy, whatever their funding. The code is under the [PolyForm Noncommercial License 1.0.0](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/LICENSES/PolyForm-Noncommercial-1.0.0.md), and this guide, the example question files and the images are under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): please credit me and share adapted guides or question files under the same terms.
 
 - **Your question files are yours.** A file you write, by hand or with the question-writer skill, belongs to you, and you choose how to share it.
-- **Commercial use needs my permission:** selling the game, hosting it for paying customers or building it into a paid product. Get in touch through [GitHub](https://github.com/hghezzi).
 - If you publish a modified version, give it a different name.
 
 The full terms are in the [LICENSE](https://github.com/hghezzi/Learn-Around-the-Board/blob/main/LICENSE) file.
