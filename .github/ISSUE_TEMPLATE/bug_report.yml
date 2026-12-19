@@ -19,7 +19,7 @@ body:
       label: Steps to reproduce
       placeholder: |
         1. Open the demo / my game link
-        2. Choose 3 teams
+        2. Choose 3 players
         3. ...
   - type: dropdown
     id: where

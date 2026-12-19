@@ -18,12 +18,40 @@ function shuffled(arr, rng) {
   return a;
 }
 
-/** One shuffled set of survey questions per player (the same set is asked again after the game). */
+/**
+ * One set of survey questions per player. The pool is shuffled once and each player
+ * starts at a different point in it, so players sharing a computer see as few of the
+ * same questions as the pool allows (none, when it has playerCount × perPlayer rows).
+ * Each set has its own question and option order. The same questions are asked again
+ * after the game, reshuffled (reshuffleSurveySets).
+ */
 export function buildSurveySets(rows, { topic, module, playerCount, perPlayer = SURVEY_QUESTIONS_PER_PLAYER, rng = Math.random }) {
-  const pool = ofType(rows, "survey", topic, module).map(normalizeQuestion);
-  return Array.from({ length: playerCount }, () =>
-    shuffled(pool, rng).slice(0, perPlayer).map((q) => prepareQuestion(q, rng))
-  );
+  const pool = shuffled(ofType(rows, "survey", topic, module).map(normalizeQuestion), rng);
+  const n = pool.length;
+  const size = Math.min(perPlayer, n);
+  return Array.from({ length: playerCount }, (_, p) => {
+    const start = Math.floor((p * n) / playerCount);
+    const picked = Array.from({ length: size }, (_, i) => pool[(start + i) % n]);
+    return shuffled(picked, rng).map((q) => prepareQuestion(q, rng));
+  });
+}
+
+// Undo prepareQuestion: back to the question file's option order.
+function unprepareQuestion(q) {
+  if (q.format === "order") return Array.isArray(q.correctOrder) ? { ...q, options: [...q.correctOrder] } : q;
+  if (!Array.isArray(q.optionOrder)) return q;
+  const { optionOrder, ...rest } = q;
+  const options = [];
+  q.options.forEach((opt, i) => { options[optionOrder[i]] = opt; });
+  const out = { ...rest, options };
+  if (q.format === "multi") out.answers = (q.answers || []).map((i) => optionOrder[i]).sort((a, b) => a - b);
+  else if (q.answer != null) out.answer = optionOrder[q.answer];
+  return out;
+}
+
+/** The post-game survey: each player's same questions, in a new order with options reshuffled. */
+export function reshuffleSurveySets(sets, rng = Math.random) {
+  return (sets || []).map((set) => shuffled(set || [], rng).map((q) => prepareQuestion(unprepareQuestion(q), rng)));
 }
 
 /** Confidence statements (0–10 sliders), identical for every player. */

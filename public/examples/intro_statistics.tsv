@@ -85,3 +85,9 @@ surv_14	Variances of independent random variables:	Multiply when you sum the var
 conf_01	I am confident I can choose and interpret appropriate summaries (center and spread) for a data set.							Statistics	Intro Statistics Review			confidence				
 conf_02	I am confident I can apply basic probability rules and reason about random variables.							Statistics	Intro Statistics Review			confidence				
 conf_03	I am confident I can interpret confidence intervals and p-values correctly.							Statistics	Intro Statistics Review			confidence				
+surv_15	A z-score of −2 means the value is:	2 units below the mean	2 standard deviations below the mean	In the bottom 2% of the data	2 standard deviations above the mean	2		Statistics	Intro Statistics Review			survey				
+surv_16	A news website asks readers to vote in an online poll. What is the main problem with the result?	Voluntary response bias	The sample is too small	Random sampling error	The question wording	1		Statistics	Intro Statistics Review			survey				
+surv_17	Ice cream sales and drownings rise and fall together. What is the most likely explanation?	Eating ice cream causes drowning	Drownings raise ice cream sales	A lurking variable such as hot weather	The two are negatively correlated	3		Statistics	Intro Statistics Review			survey				
+surv_18	For the data 2, 4, 6, 8, 10, 12, 14, 16, what is the IQR (using the medians of the lower and upper halves)?	14	7	9	8	4		Statistics	Intro Statistics Review			survey				
+surv_19	A Type II error happens when you:	Fail to reject a false null hypothesis	Reject a true null hypothesis	Use a one-sided test by mistake	Report the p-value as a percentage	1		Statistics	Intro Statistics Review			survey				
+surv_20	If every value in a data set increases by 5, the standard deviation:	Increases by 5	Stays the same	Increases by 25	Doubles	2		Statistics	Intro Statistics Review			survey				

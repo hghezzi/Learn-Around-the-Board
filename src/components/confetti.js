@@ -4,6 +4,11 @@ import { TEAM_COLORS } from "../theme";
 let confettiPromise = null;
 const loadConfetti = () => (confettiPromise ||= import("canvas-confetti").then((m) => m.default));
 
+/** Clear any confetti still falling (when the board closes). */
+export function stopCelebration() {
+  confettiPromise?.then((confetti) => confetti.reset()).catch(() => {});
+}
+
 /** Celebrate a win; skipped when the user prefers reduced motion. */
 export function celebrate(color) {
   if (typeof window === "undefined") return;

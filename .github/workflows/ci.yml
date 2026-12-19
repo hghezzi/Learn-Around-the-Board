@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright does not support newer Ubuntu yet
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,11 +33,13 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - run: npm run build
+      - name: Build the question-writer downloads
+        run: node scripts/package-skill.mjs release
 
   e2e:
     # Plays the built app end to end (about 5 minutes), then checks consent, links and the CSP.
     needs: check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright does not support newer Ubuntu yet
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4

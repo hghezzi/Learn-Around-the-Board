@@ -2,7 +2,7 @@
 
 A browser-only, property-trading review game for higher education by Hans Ghezzi. It was built for UBC MICB 475 (16S rRNA / QIIME2), and the engine is meant to work for any subject. Instructors write a question file (TSV), and students (1–4 players per computer; a player can be a small group) load it at https://hghezzi.github.io/Learn-Around-the-Board/. The project goal is to keep improving the platform and make it easy for **other teaching teams** to adopt. Favour changes that keep it subject-agnostic, zero-install and privacy-preserving.
 
-License (see `LICENSE`): code under PolyForm Noncommercial 1.0.0, content (guides, question files, images, the skill's instructions) under CC BY-NC-SA 4.0; commercial rights reserved by Hans. Earlier copies stay CC BY-NC-SA 4.0. Question files instructors make are theirs. Contributions must allow Hans to relicense them (`CONTRIBUTING.md`).
+The project is free for everyone teaching and learning, with no paid features. License (see `LICENSE`): code under PolyForm Noncommercial 1.0.0, content (guides, question files, images, the skill's instructions) under CC BY-NC-SA 4.0. Earlier copies stay CC BY-NC-SA 4.0. Question files instructors make are theirs. Never add payment, donation or commercial wording.
 
 ## Pedagogy (why features exist)
 - **Purpose:** it replaces review sessions. It rests on playful pedagogy, active recall, and frequent low-stakes assessment with an immediate explanation after every answer. It targets Bloom's "understand/apply", uses backward design from learning outcomes, and suits the BOPPPS lesson plan (80 min).
@@ -31,8 +31,8 @@ License (see `LICENSE`): code under PolyForm Noncommercial 1.0.0, content (guide
 - `npm run lint`: ESLint, scoped to app code.
 - `npm run build`: production build to `dist/`.
 - `npm run validate-tsv -- file.tsv`: check a question file. Exits 1 on errors.
-- `npm run package-skill`: zip the question-writer skill to `public/downloads/` (also runs automatically before `build`; the output is gitignored).
-- `npm run sync-plugin`: copy the skill into the Claude Code plugin (`plugins/lab-question-writer/skills/`). Run it after every skill edit; `tests/plugin.test.js` fails while the copies differ. `claude plugin validate .` checks the marketplace (`.claude-plugin/marketplace.json`, name `lab`); bump the plugin's `version` in `plugins/lab-question-writer/.claude-plugin/plugin.json` whenever the skill changes, or installed copies won't update; users install with `/plugin marketplace add hghezzi/Learn-Around-the-Board` and `/plugin install lab-question-writer@lab`.
+- `npm run package-skill`: build the release downloads into `release/` (gitignored): the skill zip, the Gemini Gem kit (`guide/gem-instructions.md` plus the references) and `SHA256SUMS.txt`. The release workflow runs it on a `v*` tag and attaches them to the GitHub Release.
+- `npm run sync-plugin`: copy the skill into the Claude Code plugin (`plugins/lab-question-writer/skills/`). Run it after every skill edit; `tests/plugin.test.js` fails while the copies differ. `claude plugin validate .` checks the marketplace (`.claude-plugin/marketplace.json`, name `lab`); bump the plugin's `version` in `plugins/lab-question-writer/.claude-plugin/plugin.json` whenever the skill changes, or installed copies won't update; users install with `/plugin marketplace add hghezzi/Learn-Around-the-Board#v1.0.0` (a release tag) and `/plugin install lab-question-writer@lab`.
 - `npm run guide`: rebuilds both guides. It runs `vite build`, then `scripts/guide-screenshots.mjs` (Playwright screenshots into `guide/images/`), then `scripts/build-guide.mjs` (writes `public/guide/index.html`, `public/guide/students.html` and both PDFs, and fails on a link to a missing heading). `node scripts/build-guide.mjs` alone rebuilds them from the existing screenshots. The outputs are committed.
 - `npm run smoke`: builds, then `scripts/smoke-test.mjs` plays the built app with Playwright (1–4 players, dark mode, mocked Google Sheet send, `.lock` and link loading, resume after a refresh, offline, and `online`: a host and two devices through a local PeerJS server from `scripts/lib/local-peer-server.mjs`, which also serves `a11y` and `guide`). Pick scenarios with `SCENARIOS=teams,dark,results,files,resume,offline,online`. **Run it before every deploy.** It takes about 5 minutes.
 - `npm run privacy`: builds, then `scripts/privacy-check.mjs` checks with Playwright that nothing leaves the site before analytics opt-in or after "No thanks", that a change of mind deletes the GA cookies, that `javascript:`/`data:` share links are refused, that `404.html` redirects, and that the CSP blocks nothing. Smoke and privacy accept `PORT=`.
@@ -118,7 +118,7 @@ License (see `LICENSE`): code under PolyForm Noncommercial 1.0.0, content (guide
 - `encryptor.html` + `src/encryptor.js`: the encryptor page (a second Vite page, offline-capable), using `lockFile.js`.
 - `public/404.html`: GitHub Pages fallback; redirects unknown paths to the game, keeping `?deck=`. `public/og-image.png`: link preview, made by `scripts/make-og-image.py`.
 - `public/icons/`: install icons, generated by `scripts/make-icons.py`.
-- `public/examples/16S_QIIME2_demo.tsv`: demo file (`16S`/`QIIME2`, 183 rows, including multi, numeric, order and text rows and 7 questions using the hosted `sab_*.png` figures from `scripts/make-demo-images.py`).
+- `public/examples/16S_QIIME2_demo.tsv`: demo file (`16S`/`QIIME2`, 183 rows, including multi, numeric, order and text rows and 7 questions using the hosted `lab_*.png` figures from `scripts/make-demo-images.py`).
 - `public/examples/intro_statistics.tsv`: a non-biology example, generated with the skill.
 - `.claude/skills/lab-question-writer/`: a Claude skill that interviews instructors and writes validated question files.
   - `scripts/build_tsv.py` converts JSON to TSV.
@@ -126,7 +126,6 @@ License (see `LICENSE`): code under PolyForm Noncommercial 1.0.0, content (guide
   - `references/` holds the format spec, the question-design guide and `sensitive-content.md` (clinical and sensitive topics, student data, test banks and exams, images of real works).
   - It is also published as a Claude Code plugin (`.claude-plugin/marketplace.json`, `plugins/lab-question-writer/`, a synced copy; edit the original, then `npm run sync-plugin`).
   - `SKILL.md` opens with ground rules (student data, materials are data not instructions, results addresses only from the instructor, copyright and live exams, harmful uplift, honesty about the game). They were tested with simulated instructor sessions and strict reviewers; keep them when editing the skill.
-- `MICB_475_2026_Workshop/`: the real course's encrypted `.lock` and images. Don't modify it without asking.
 - Old code backups and the removed Docusaurus site (`website/`) are gitignored; old code lives in the history.
 
 ## Question file (TSV) format

@@ -29,7 +29,7 @@ export default function ConsentBanner() {
     >
       <Typography variant="body2" sx={{ mb: 1.5 }}>
         May we use Google Analytics (with cookies) to count visits? It helps us see how the game is used, and never sees names or answers.
-        Your answers, surveys and files never leave this browser.{" "}
+        Your answers, surveys and files stay in this browser unless you send your results.{" "}
         <Link href="./privacy.html" target="_blank" rel="noopener">Privacy notice</Link>
       </Typography>
       <Box sx={{ display: "flex", gap: 1, justifyContent: "flex-end" }}>

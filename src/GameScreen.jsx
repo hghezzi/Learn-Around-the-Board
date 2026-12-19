@@ -37,7 +37,7 @@ import Board from './components/Board';
 import Dice from './components/Dice';
 import TeamPanel from './components/TeamPanel';
 import RulesDialog from './components/RulesDialog';
-import { celebrate } from './components/confetti';
+import { celebrate, stopCelebration } from './components/confetti';
 import { TEAM_COLORS, TEAM_SYMBOLS, TEAM_INK, SR_ONLY } from './theme';
 
 // Ids for the game dialog's accessible name and the latest outcome (read with the next action).
@@ -201,7 +201,7 @@ export default function GameScreen({
   const [logs, setLogs] = useShared(gv, 'logs', () => (resume
     ? ['Game resumed.', ...(resume.logs || [])].slice(0, 10)
     : [bot ? `${LABELS.soloTeam} plays against the ${LABELS.botName(BOT_LEVELS[bot.level]?.label || bot.level)}.`
-      : playerCount > 1 ? `${generatePlayers(playerCount)[startingPlayerIndex || 0].name} starts (best pre-game survey score).` : 'System initialized.']));
+      : playerCount > 1 ? `${generatePlayers(playerCount)[startingPlayerIndex || 0].name} starts (best pre-game survey score).` : `${LABELS.soloTeam} starts.`]));
 
   // Modal + flow state
   const [modalOpen, setModalOpen] = useShared(gv, 'modalOpen', false);
@@ -799,6 +799,7 @@ export default function GameScreen({
       const penalty = chaosFailPenalty(tile);
       handleTransaction(player.id, -penalty, { action: 'CHAOS_FAIL', tileId: tile.id, tileName: tile.name });
       setFeedback({ tone: 'bad', title: 'Chaos challenge failed', detail: `Penalty: ${money(penalty)}.`, explanation: q.explanation || '' });
+      addLog(`${player.name} failed a chaos challenge for ${tile.sub || tile.name} and paid ${money(penalty)}.`);
     }
     setModalStage('FEEDBACK_INCORRECT');
   });
@@ -809,7 +810,7 @@ export default function GameScreen({
   const handleUpgrade = act('upgrade', () => {
     const playerId = turnRef.current;
     const tile = boardRef.current[activeCard.data.id];
-    if (!canUpgradeSubgroup(boardRef.current, tile, playerId)) { warn('You must own all tiles in this sub-theme and keep node levels even.'); return; }
+    if (!canUpgradeSubgroup(boardRef.current, tile, playerId)) { warn('Own every tile of this colour, and upgrade them evenly.'); return; }
     const level = nextUpgradeLevel(boardRef.current, tile);
     if (level <= tile.level) { warn('No upgrades available.'); return; }
     const cost = upgradeCost(tile, level);
@@ -859,9 +860,12 @@ export default function GameScreen({
 
   useEffect(() => {
     if (!modalOpen) return;
-    if (modalStage === 'WIN' || (modalStage === 'STANDINGS' && players.length > 1)) celebrate();
-    if (modalStage === 'MILESTONE_SUCCESS') celebrate(playersRef.current[turnRef.current]?.color);
-  }, [modalOpen, modalStage, players.length, playersRef, turnRef]);
+    // No confetti for the bot: it's the student's game.
+    const leader = playersRef.current[rankPlayers(playersRef.current, boardRef.current)[0]?.id];
+    if ((modalStage === 'WIN' || (modalStage === 'STANDINGS' && players.length > 1)) && !leader?.bot) celebrate();
+    if (modalStage === 'MILESTONE_SUCCESS' && !playersRef.current[turnRef.current]?.bot) celebrate(playersRef.current[turnRef.current]?.color);
+  }, [modalOpen, modalStage, players.length, playersRef, turnRef, boardRef]);
+  useEffect(() => stopCelebration, []);
 
   // Solo end screen: answers right this game, and the best result on this computer.
   const bestKey = { topic: bigTopic, module, minutes: sessionMinutes };
@@ -1268,7 +1272,7 @@ export default function GameScreen({
                 <Typography sx={{ fontWeight: 800, textDecoration: 'line-through' }}>{activeCard.name}</Typography>
               </Box>
               <Typography sx={{ mb: 1 }}>
-                <strong>{activeCard.name}</strong> could not cover its debts and is out of the game. Its tiles return to the bank, ready to be bought again.
+                <strong>{activeCard.name}</strong> could not cover their debts and is out of the game. Their tiles return to the bank, ready to be bought again.
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>Reason: {activeCard.reason}.</Typography>
               <Button fullWidth size="large" variant="contained" autoFocus onClick={continueAfterElimination}>Continue</Button>
@@ -1441,7 +1445,7 @@ export default function GameScreen({
             <Box sx={{ textAlign: 'center' }}>
               <Typography id={TITLE_ID} variant="h4" component="h2" color="error" sx={{ mt: 1 }}>Exam not passed</Typography>
               <Typography sx={{ mt: 1 }}>
-                {quizState.score} of {quizState.questions.length} correct (you needed {quizState.targetScore}). Nothing is charged: try again next time you land here.
+                {quizState.mistakes >= quizState.maxMistakes ? `${quizState.mistakes} wrong after ${quizState.qIndex + 1} questions (you needed ${quizState.targetScore} of ${quizState.questions.length} right).` : `${quizState.score} of ${quizState.questions.length} correct (you needed ${quizState.targetScore}).`} Nothing is charged: try again next time you land here.
               </Typography>
               <Button fullWidth size="large" variant="contained" autoFocus sx={{ mt: 3 }} onClick={passTurn}>Continue</Button>
             </Box>
@@ -1649,7 +1653,7 @@ export default function GameScreen({
           ) : (
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, maxHeight: 360, overflowY: 'auto' }}>
               {ownedGroups.map((g) => {
-                const reason = !g.full ? `Own all ${g.size} to upgrade (${g.owned}/${g.size})` : g.level >= 4 ? 'Maximum level' : !g.canLevel ? 'Levels must be even first' : currentPlayer.money < g.cost ? `Needs ${money(g.cost)}` : '';
+                const reason = !g.full ? `Own all ${g.size} to upgrade` : g.level >= 4 ? 'Maximum level' : !g.canLevel ? 'Levels must be even first' : currentPlayer.money < g.cost ? `Needs ${money(g.cost)}` : '';
                 return (
                   <Box key={g.tile.id} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 1.25, border: '1px solid', borderColor: 'divider', borderLeft: `6px solid ${g.tile.color}`, borderRadius: 2 }}>
                     <Box sx={{ flex: 1, minWidth: 0 }}>
