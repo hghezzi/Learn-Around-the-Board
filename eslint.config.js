@@ -25,6 +25,12 @@ export default defineConfig([
     rules: {
       // `motion` is only referenced as <motion.div>, which this rule cannot see.
       'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
+      // React Compiler checks added in eslint-plugin-react-hooks 7.1. GameScreen still reads
+      // refs while rendering; warn until it is reworked (see CLAUDE.md, Known gaps).
+      'react-hooks/refs': 'warn',
+      'react-hooks/purity': 'warn',
+      'react-hooks/set-state-in-effect': 'warn',
+      'react-hooks/use-memo': 'warn',
     },
   },
   {

@@ -146,6 +146,7 @@ The project is free for everyone teaching and learning, with no paid features. L
 7. PWA: a deploy reaches students on their next visit (the service worker updates itself). If a broken version ships, deploy a fix quickly; in an emergency, `selfDestroying: true` in the VitePWA options removes the service worker.
 8. Google endpoints (Sheets links, Apps Script) can't be reached from the cloud sandbox. The smoke test mocks them and `tests/collector.test.js` uses a fake Sheet, so test the real Sheet flow by hand after deploying.
 9. Online play (beta) is peer-to-peer through the public PeerJS service: untested on real school networks, iOS and other browsers from here (the sandbox can't reach PeerJS). A hosted relay would be needed if networks block WebRTC; uploaded images are not shared with devices.
+10. Lint: the React Compiler rules of `eslint-plugin-react-hooks` (`refs`, `purity`, `set-state-in-effect`, `use-memo`) are warnings, because `GameScreen.jsx` reads refs during render. Rework those reads, then make the rules errors again.
 
 ## Conventions
 - Develop on the session's assigned branch. Don't push to `main` or deploy unless asked; merging to `main` deploys automatically.
