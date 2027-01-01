@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir check && cd check && unzip -q ../release/lab-question-writer.zip
           python3 -I lab-question-writer/scripts/validate_tsv.py ../public/examples/intro_statistics.tsv
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             release/*.zip
